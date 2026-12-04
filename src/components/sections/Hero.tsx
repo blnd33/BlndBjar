@@ -47,14 +47,21 @@ function Portrait() {
       </div>
       <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-bg-elev">
         {profile.photo ? (
-          <Image
-            src={profile.photo}
-            alt={profile.name}
-            fill
-            priority
-            sizes="(max-width: 768px) 80vw, 384px"
-            className="object-cover grayscale-[30%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
-          />
+          // The photo is full-length, so zoom in on the head and shoulders
+          <div
+            className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]"
+            style={{ transformOrigin: profile.photoFocus }}
+          >
+            <Image
+              src={profile.photo}
+              alt={profile.name}
+              fill
+              priority
+              sizes="(max-width: 768px) 140vw, 600px"
+              className="object-cover"
+              style={{ transform: `scale(${profile.photoZoom})`, transformOrigin: profile.photoFocus }}
+            />
+          </div>
         ) : (
           <div className="relative flex h-full w-full items-center justify-center">
             <div className="bg-grid absolute inset-0 opacity-60" />

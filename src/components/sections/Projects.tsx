@@ -14,9 +14,15 @@ function ProjectCard({ project, index, large = false }: { project: Project; inde
       <TiltCard max={5} className="h-full rounded-3xl border border-line bg-bg-elev/70 p-3 transition-colors hover:border-accent/40">
         <div className={`relative overflow-hidden rounded-2xl ${large ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
           <ProjectCover project={project} sizes={large ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"} />
-          <span className="absolute left-3 top-3 rounded-full border border-white/10 bg-black/50 px-3 py-1 font-mono text-[11px] backdrop-blur">
+          <span className="absolute left-3 top-3 rounded-full border border-white/10 bg-black/60 px-3 py-1 font-mono text-[11px] backdrop-blur">
             {project.category}
           </span>
+          {project.liveUrl && (
+            <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-black/60 px-3 py-1 font-mono text-[11px] text-emerald-300 backdrop-blur">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+              Live
+            </span>
+          )}
         </div>
         <div className="flex items-start justify-between gap-4 p-4">
           <div>
@@ -42,10 +48,15 @@ function ProjectCard({ project, index, large = false }: { project: Project; inde
   );
 }
 
+/** Cards shown before "Show all": 2 large + 6 small fills the grid evenly. */
+const INITIAL_COUNT = 8;
+
 export default function Projects() {
   const categories = useMemo(() => ["All", ...Array.from(new Set(projects.map((p) => p.category)))], []);
   const [active, setActive] = useState("All");
-  const list = active === "All" ? projects : projects.filter((p) => p.category === active);
+  const [showAll, setShowAll] = useState(false);
+  const filtered = active === "All" ? projects : projects.filter((p) => p.category === active);
+  const list = showAll ? filtered : filtered.slice(0, INITIAL_COUNT);
 
   return (
     <section id="projects" className="relative mx-auto max-w-6xl px-6 py-28 sm:py-36">
@@ -91,6 +102,21 @@ export default function Projects() {
           })}
         </AnimatePresence>
       </motion.div>
+
+      {filtered.length > INITIAL_COUNT && (
+        <div className="mt-12 flex justify-center">
+          <button
+            onClick={() => {
+              if (showAll) window.__lenis?.scrollTo("#projects", { offset: -80 });
+              setShowAll((v) => !v);
+            }}
+            className="group inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-mono text-sm text-muted transition hover:border-accent hover:text-accent"
+          >
+            {showAll ? "Show less" : `Show all ${filtered.length} projects`}
+            <span className={`transition ${showAll ? "rotate-180" : "group-hover:translate-y-0.5"}`}>↓</span>
+          </button>
+        </div>
+      )}
     </section>
   );
 }
