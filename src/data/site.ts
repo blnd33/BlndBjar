@@ -25,12 +25,15 @@ export const profile = {
   /** How far to zoom into the photo (1 = whole photo) and the point to zoom toward (x% y%). */
   photoZoom: 1.55,
   photoFocus: "50% 30%",
-  email: "hello@example.com", // TODO: your public email
+  email: "blnd.bjar121@gmail.com",
+  phone: "+964 750 730 8005",
+  /** Phone number in international format without "+" or spaces, used for WhatsApp links. */
+  whatsapp: "9647507308005",
   resumeUrl: null as string | null, // TODO: e.g. "/blnd-cv.pdf" (put the PDF in /public)
   socials: [
-    { label: "GitHub", href: "https://github.com/" }, // TODO
-    { label: "LinkedIn", href: "https://linkedin.com/in/" }, // TODO
-    { label: "Instagram", href: "https://instagram.com/" }, // TODO
+    { label: "GitHub", href: "https://github.com/blnd33" },
+    { label: "WhatsApp", href: "https://wa.me/9647507308005" },
+    // TODO: add LinkedIn / Instagram, e.g. { label: "LinkedIn", href: "https://linkedin.com/in/your-name" },
   ] satisfies SocialLink[],
   available: true, // shows the "available for work" badge
 };

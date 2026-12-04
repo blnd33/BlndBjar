@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Send } from "lucide-react";
+import { Check, Copy, MessageCircle, Phone, Send } from "lucide-react";
 import { Magnetic, Reveal, SectionHeading } from "@/components/ui";
 import { profile } from "@/data/site";
 
@@ -48,11 +48,40 @@ export default function Contact() {
               <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">Email</p>
               <button
                 onClick={copy}
-                className="group flex items-center gap-3 font-display text-2xl font-semibold transition hover:text-accent sm:text-3xl"
+                aria-label={`Copy email address ${profile.email}`}
+                className="group flex items-center gap-3 break-all text-left font-display text-xl font-semibold transition hover:text-accent sm:text-3xl"
               >
                 {profile.email}
-                {copied ? <Check className="h-5 w-5 text-emerald-400" /> : <Copy className="h-5 w-5 opacity-40 group-hover:opacity-100" />}
+                {copied ? (
+                  <Check className="h-5 w-5 shrink-0 text-emerald-400" />
+                ) : (
+                  <Copy className="h-5 w-5 shrink-0 opacity-40 group-hover:opacity-100" />
+                )}
               </button>
+              {copied && <p className="mt-1 font-mono text-xs text-emerald-400">Copied to clipboard</p>}
+            </div>
+
+            <div>
+              <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">Phone & WhatsApp</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={`tel:+${profile.whatsapp}`}
+                  className="flex items-center gap-3 font-display text-xl font-semibold transition hover:text-accent sm:text-3xl"
+                  dir="ltr"
+                >
+                  <Phone className="h-5 w-5 opacity-60" />
+                  {profile.phone}
+                </a>
+                <a
+                  href={`https://wa.me/${profile.whatsapp}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm text-emerald-300 transition hover:bg-emerald-400 hover:text-black"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Chat on WhatsApp
+                </a>
+              </div>
             </div>
 
             <div>
