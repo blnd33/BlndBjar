@@ -1,0 +1,54 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { SectionHeading } from "@/components/ui";
+import { timeline } from "@/data/site";
+
+export default function Journey() {
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
+
+  return (
+    <section id="journey" className="relative mx-auto max-w-6xl px-6 py-28 sm:py-36">
+      <SectionHeading index="04" label="Journey" title="How I got here." />
+
+      <ol ref={ref} className="relative ml-3 md:ml-0">
+        {/* track + animated progress line */}
+        <div className="absolute bottom-0 left-0 top-0 w-px bg-line md:left-1/2" />
+        <motion.div
+          style={{ scaleY }}
+          className="absolute bottom-0 left-0 top-0 w-px origin-top bg-gradient-to-b from-accent to-accent-2 md:left-1/2"
+        />
+
+        {timeline.map((t, i) => {
+          const right = i % 2 === 1;
+          return (
+            <li key={t.year + t.title} className="relative mb-14 last:mb-0 md:grid md:grid-cols-2 md:gap-16">
+              <motion.span
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true, margin: "-40% 0px" }}
+                transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                className="absolute left-0 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_0_6px_var(--bg),0_0_20px_var(--accent)] md:left-1/2"
+              />
+              <motion.div
+                initial={{ opacity: 0, x: right ? 40 : -40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                className={`pl-8 md:pl-0 ${right ? "md:col-start-2" : "md:text-right"}`}
+              >
+                <span className="font-mono text-sm text-accent">{t.year}</span>
+                <h3 className="mt-1 font-display text-2xl font-semibold">{t.title}</h3>
+                <p className="font-mono text-xs uppercase tracking-widest text-muted">{t.place}</p>
+                <p className={`mt-3 max-w-md text-muted ${right ? "" : "md:ml-auto"}`}>{t.text}</p>
+              </motion.div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}

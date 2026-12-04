@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Blnd Bjar Ismail — Portfolio
 
-## Getting Started
+Next.js 16 · TypeScript · Tailwind CSS 4 · Framer Motion · GSAP · Lenis
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> The C: drive was full, so npm's cache lives on E:. If an install fails with `ENOSPC`, run
+> `npm install --cache E:/.npm-cache`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit your content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All text, links and projects are in **`src/data/site.ts`**. Lines marked `TODO` are placeholders.
 
-## Learn More
+| What | Where |
+| --- | --- |
+| Your photo | Put it at `public/images/blnd.jpg`, then set `photo: "/images/blnd.jpg"` in `site.ts` |
+| Email & socials | `profile.email`, `profile.socials` |
+| Coda Tech link | `agency.url` |
+| Stats / timeline | `about.stats`, `timeline` |
+| Brand colors | `--accent` and `--accent-2` at the top of `src/app/globals.css` |
 
-To learn more about Next.js, take a look at the following resources:
+### Adding a project
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create `public/projects/<slug>/` and add screenshots (e.g. `cover.jpg`, `2.jpg`, …).
+2. Add an entry to the `projects` array in `site.ts`:
+   - `images: ["/projects/<slug>/cover.jpg", "/projects/<slug>/2.jpg"]`. The first image is the cover.
+   - Fill in `liveUrl` / `repoUrl` if you have them.
+3. The project's card and its page at `/projects/<slug>` are created automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
+```
+src/
+  app/                    pages (home, /projects/[slug], 404)
+  components/
+    sections/             Hero, About, Agency, Projects, Journey, Contact
+    ui.tsx                Reveal, SplitText, Magnetic, TiltCard helpers
+    ParticleField.tsx     animated hero background
+    Preloader / Cursor / Navbar / Footer / SmoothScroll
+  data/site.ts            ← all content
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub and import the repo on [vercel.com](https://vercel.com). It's free, and you can connect your own domain.
