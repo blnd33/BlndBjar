@@ -32,8 +32,9 @@ export const profile = {
   resumeUrl: null as string | null, // TODO: e.g. "/blnd-cv.pdf" (put the PDF in /public)
   socials: [
     { label: "GitHub", href: "https://github.com/blnd33" },
+    { label: "Instagram", href: "https://instagram.com/blndbjar1" },
     { label: "WhatsApp", href: "https://wa.me/9647507308005" },
-    // TODO: add LinkedIn / Instagram, e.g. { label: "LinkedIn", href: "https://linkedin.com/in/your-name" },
+    // TODO: add LinkedIn, e.g. { label: "LinkedIn", href: "https://linkedin.com/in/your-name" },
   ] satisfies SocialLink[],
   available: true, // shows the "available for work" badge
 };
