@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { SectionHeading } from "@/components/ui";
 import { timeline } from "@/data/site";
@@ -40,17 +41,30 @@ export default function Journey() {
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className={`pl-8 md:pl-0 ${right ? "md:col-start-2" : "md:text-right"}`}
               >
-                <span className="font-mono text-sm text-accent">{t.year}</span>
-                <h3 className="mt-1 font-display text-2xl font-semibold">{t.title}</h3>
-                <p className="font-mono text-xs uppercase tracking-widest text-muted">
-                  {t.href ? (
-                    <a href={t.href} target="_blank" rel="noreferrer" className="underline decoration-line underline-offset-4 transition hover:text-accent">
-                      {t.place} ↗
-                    </a>
-                  ) : (
-                    t.place
+                <div className={`flex items-center gap-4 ${right ? "" : "md:flex-row-reverse"}`}>
+                  {t.logo && (
+                    <Image
+                      src={t.logo}
+                      alt=""
+                      width={56}
+                      height={56}
+                      className="h-14 w-14 shrink-0 rounded-full bg-white object-cover ring-1 ring-line"
+                    />
                   )}
-                </p>
+                  <div>
+                    <span className="font-mono text-sm text-accent">{t.year}</span>
+                    <h3 className="mt-1 font-display text-2xl font-semibold">{t.title}</h3>
+                    <p className="font-mono text-xs uppercase tracking-widest text-muted">
+                      {t.href ? (
+                        <a href={t.href} target="_blank" rel="noreferrer" className="underline decoration-line underline-offset-4 transition hover:text-accent">
+                          {t.place} ↗
+                        </a>
+                      ) : (
+                        t.place
+                      )}
+                    </p>
+                  </div>
+                </div>
                 <p className={`mt-3 max-w-md text-muted ${right ? "" : "md:ml-auto"}`}>{t.text}</p>
               </motion.div>
             </li>

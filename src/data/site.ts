@@ -43,7 +43,7 @@ export const about = {
   paragraphs: [
     "I'm a full stack developer who loves turning ideas into products people actually enjoy using. I work across the whole stack, from database design and APIs to animated, accessible front ends.",
     "I graduated from Nawroz University in 2025, and I founded Coda Tech, an agency that builds websites, web apps and digital products for businesses.",
-    "After working as an IT & Lab Assistant at RAND Institute, I joined the Kurdistan Regional Government's Department of Information Technology (KRG DIT) as an IT Specialist in 2026.",
+    "I currently serve as an IT Specialist at the Kurdistan Regional Government's Department of Information Technology (KRG DIT), having previously worked as an IT & Lab Assistant at RAND Institute.",
   ],
   stats: [
     { value: 20, suffix: "+", label: "Projects shipped" }, // TODO: real numbers
@@ -86,28 +86,30 @@ export const skills = {
   ],
 };
 
-/** href: optional link for the place (website or Instagram). */
-export type TimelineItem = { year: string; title: string; place: string; href?: string; text: string };
+/** href: optional link for the place. logo: optional round logo in /public/images/logos. */
+export type TimelineItem = { year: string; title: string; place: string; href?: string; logo?: string; text: string };
 
 export const timeline: TimelineItem[] = [
   // TODO: adjust years and add your own milestones
-  { year: "2021", title: "Started Computer Science", place: "Nawroz University", text: "Began my degree and fell in love with building for the web." },
+  { year: "2021", title: "Started Computer Science", place: "Nawroz University", href: "https://nawroz.edu.krd/", logo: "/images/logos/nawroz.png", text: "Began my degree and fell in love with building for the web." },
   { year: "2022", title: "First freelance projects", place: "Freelance", text: "Built websites for local businesses and learned how real clients think." },
   { year: "2024", title: "Founded Coda Tech", place: "Coda Tech", text: "Started my own agency to deliver websites and web apps for businesses." },
-  { year: "2025", title: "Graduated", place: "Nawroz University", text: "Finished my degree while running Coda Tech." },
+  { year: "2025", title: "Graduated", place: "Nawroz University", href: "https://nawroz.edu.krd/", logo: "/images/logos/nawroz.png", text: "Finished my degree while running Coda Tech." },
   {
     year: "2025 – 2026",
     title: "IT & Lab Assistant",
     place: "RAND Institute",
     href: "https://www.instagram.com/rand_institute/",
-    text: "Looked after the institute's computers, network and labs, and helped students and staff during lab sessions.",
+    logo: "/images/logos/rand.jpg",
+    text: "Maintained the institute's computer labs and IT infrastructure, and provided technical support to students and staff.",
   },
   {
     year: "2026 – Now",
     title: "IT Specialist",
     place: "KRG · Department of Information Technology",
     href: "https://www.instagram.com/krg.dit/",
-    text: "Working on IT systems and infrastructure for the Kurdistan Regional Government.",
+    logo: "/images/logos/krg-dit.jpg",
+    text: "Support and maintain IT systems, networks and digital services for the Kurdistan Regional Government.",
   },
   { year: "Now", title: "Founder & Full Stack Developer", place: "Coda Tech", text: "Leading projects end to end and growing the agency." },
 ];
@@ -127,6 +129,8 @@ export type Project = {
   images: string[];
   /** Phone-size screenshots (390×844), shown in phone frames. */
   mobileImages?: string[];
+  /** Client's brand logo (transparent PNG), shown on the card and the project page. */
+  logo?: string;
   /** Two colors used for the animated placeholder cover when there are no images yet. */
   colors: [string, string];
   featured?: boolean;
@@ -139,6 +143,35 @@ export type Project = {
 // Real projects, built with Coda Tech. Descriptions come from each project's README.
 // Live projects with screenshots come first. TODO: add screenshots for the rest, and check the years.
 export const projects: Project[] = [
+  {
+    slug: "lattafa-business-system",
+    title: "Lattafa Perfume Business System",
+    category: "POS & Retail",
+    year: "2026",
+    summary: "A complete perfume business system: point of sale, admin, a delegate (sales rep) app and a luxury B2B wholesale catalogue.",
+    role: "Full stack developer",
+    client: "Lattafa perfume business",
+    liveUrl: "https://lattafa-system.com/",
+    stack: ["Laravel 13", "React", "TypeScript", "Vite", "Tailwind CSS"],
+    images: ["/projects/lattafa-business-system/cover.webp", "/projects/lattafa-business-system/collection.webp", "/projects/lattafa-business-system/admin.webp"],
+    mobileImages: ["/projects/lattafa-business-system/mobile-home.webp", "/projects/lattafa-business-system/mobile-collection.webp"],
+    logo: "/images/logos/lattafa.png",
+    colors: ["#d4a373", "#7c3aed"],
+    featured: true,
+    overview:
+      "One system runs the whole perfume business: in-store sales, stock, sales reps on the road, and international wholesale buyers.",
+    challenge:
+      "Three sales channels (store, delegates and wholesale catalogue) each needed their own stock and pricing rules, and new perfumes had to reach every channel automatically.",
+    solution:
+      "A Laravel back end with separate React apps for the POS, admin, delegates and catalogue. In the wholesale catalogue, shops and distributors unlock their own USD prices with a private code, and their orders reserve stock until the owner approves them.",
+    features: [
+      "Point of sale",
+      "Delegate app with its own inventory",
+      "B2B wholesale catalogue with private price codes",
+      "Orders that reserve stock and wait for approval",
+      "Excel import templates",
+    ],
+  },
   {
     slug: "padel-house",
     title: "Padel House",
@@ -341,33 +374,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "lattafa-business-system",
-    title: "Lattafa Perfume Business System",
-    category: "POS & Retail",
-    year: "2026",
-    summary: "A complete perfume business system: point of sale, admin, a delegate (sales rep) app and a luxury B2B wholesale catalogue.",
-    role: "Full stack developer",
-    client: "Lattafa perfume business",
-    liveUrl: "https://lattafa-system.com/pos/#/sell",
-    stack: ["Laravel 13", "React", "TypeScript", "Vite", "Tailwind CSS"],
-    images: [],
-    colors: ["#d4a373", "#7c3aed"],
-    featured: true,
-    overview:
-      "One system runs the whole perfume business: in-store sales, stock, sales reps on the road, and international wholesale buyers.",
-    challenge:
-      "Three sales channels (store, delegates and wholesale catalogue) each needed their own stock and pricing rules, and new perfumes had to reach every channel automatically.",
-    solution:
-      "A Laravel back end with separate React apps for the POS, admin, delegates and catalogue. In the wholesale catalogue, shops and distributors unlock their own USD prices with a private code, and their orders reserve stock until the owner approves them.",
-    features: [
-      "Point of sale",
-      "Delegate app with its own inventory",
-      "B2B wholesale catalogue with private price codes",
-      "Orders that reserve stock and wait for approval",
-      "Excel import templates",
-    ],
-  },
-  {
     slug: "sella",
     title: "Sella",
     category: "Mobile",
@@ -478,16 +484,21 @@ export const projects: Project[] = [
     title: "Hergav Financial Management",
     category: "Web App",
     year: "2026",
-    summary: "A financial management web app built with Laravel.", // TODO: describe what it does
+    summary: "A financial management system for Hergav, a money exchange company, with separate sign-in for staff and customers.",
     role: "Full stack developer",
-    client: "Hergav",
-    stack: ["Laravel", "Vite", "Tailwind CSS"],
-    images: [],
-    colors: ["#0891b2", "#22c55e"],
-    overview: "TODO: describe the project.",
-    challenge: "TODO: describe the main challenge.",
-    solution: "TODO: describe how you built it.",
-    features: ["TODO"],
+    client: "Hergav Exchange",
+    liveUrl: "https://hargav.com/login",
+    stack: ["Laravel", "Vite", "Tailwind CSS", "Arabic RTL"],
+    images: ["/projects/hergav-financial/cover.webp"],
+    mobileImages: ["/projects/hergav-financial/mobile-login.webp"],
+    colors: ["#1e3a5f", "#2563eb"],
+    overview:
+      "Hergav is a licensed money exchange company. This system manages its day-to-day financial operations in an Arabic, right-to-left interface.",
+    challenge:
+      "Staff, cashiers and customers all need access to the same financial records, but each must see only what their role allows.",
+    solution:
+      "A Laravel application with role-based access: one sign-in for staff and cashiers, and a separate portal for customers, all in a clean Arabic interface that works on desktop and mobile.",
+    features: ["Staff and cashier accounts", "Customer portal", "Role-based access", "Arabic right-to-left interface", "Responsive on desktop and mobile"],
   },
   {
     slug: "digital-invitations",

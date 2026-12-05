@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -17,6 +18,11 @@ function ProjectCard({ project, index, large = false }: { project: Project; inde
           <span className="absolute left-3 top-3 rounded-full border border-white/10 bg-black/60 px-3 py-1 font-mono text-[11px] backdrop-blur">
             {project.category}
           </span>
+          {project.logo && (
+            <span className="absolute bottom-3 left-3 grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-black/70 p-2 backdrop-blur">
+              <Image src={project.logo} alt={`${project.client ?? project.title} logo`} width={48} height={48} className="h-full w-full object-contain" />
+            </span>
+          )}
           {project.liveUrl && (
             <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-black/60 px-3 py-1 font-mono text-[11px] text-emerald-300 backdrop-blur">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />

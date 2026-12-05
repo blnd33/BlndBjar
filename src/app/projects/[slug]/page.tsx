@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
@@ -76,6 +77,11 @@ async function ProjectDetails({ params }: { params: PageProps<"/projects/[slug]"
           <ArrowLeft className="h-4 w-4 transition group-hover:-translate-x-1" /> All projects
         </Link>
 
+        {project.logo && (
+          <Reveal className="mb-6 grid h-20 w-20 place-items-center rounded-3xl border border-line bg-bg-elev p-3">
+            <Image src={project.logo} alt={`${project.client ?? project.title} logo`} width={64} height={64} className="h-full w-full object-contain" priority />
+          </Reveal>
+        )}
         <Reveal className="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs text-muted">
           <span className="rounded-full border border-line px-3 py-1 text-accent">{project.category}</span>
           <span>{project.year}</span>
