@@ -3,7 +3,7 @@ import type { Project } from "@/data/site";
 
 /**
  * Shows the project's first screenshot. Until you add screenshots,
- * it renders a stylized browser-window placeholder in the project colors.
+ * it shows the brand logo (if any) or a stylized browser-window placeholder in the project colors.
  */
 export default function ProjectCover({
   project,
@@ -25,6 +25,23 @@ export default function ProjectCover({
         sizes={sizes}
         className="object-cover object-top transition duration-700 group-hover:scale-105"
       />
+    );
+  }
+  if (project.logo) {
+    return (
+      <div
+        className="absolute inset-0 grid place-items-center overflow-hidden"
+        style={{ background: `radial-gradient(120% 120% at 0% 0%, ${c1}55, transparent 55%), radial-gradient(120% 120% at 100% 100%, ${c2}55, transparent 55%), #0b0f15` }}
+      >
+        <div className="bg-grid absolute inset-0 opacity-40" />
+        <div
+          className={`relative grid aspect-square w-[38%] max-w-64 place-items-center rounded-[22%] border p-[6%] shadow-2xl transition duration-700 group-hover:scale-105 ${
+            project.logoBg === "light" ? "border-black/5 bg-white" : "border-white/10 bg-black/80"
+          }`}
+        >
+          <Image src={project.logo} alt={`${project.client ?? project.title} logo`} width={256} height={256} priority={priority} className="h-full w-full object-contain" />
+        </div>
+      </div>
     );
   }
   return (

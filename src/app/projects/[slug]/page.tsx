@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
@@ -8,6 +7,7 @@ import { getProject, projects } from "@/data/site";
 import ProjectCover from "@/components/ProjectCover";
 import TechStack from "@/components/TechStack";
 import Gallery from "@/components/Gallery";
+import BrandLogo from "@/components/BrandLogo";
 import { Reveal, SplitText } from "@/components/ui";
 
 export function generateStaticParams() {
@@ -78,8 +78,8 @@ async function ProjectDetails({ params }: { params: PageProps<"/projects/[slug]"
         </Link>
 
         {project.logo && (
-          <Reveal className="mb-6 grid h-20 w-20 place-items-center rounded-3xl border border-line bg-bg-elev p-3">
-            <Image src={project.logo} alt={`${project.client ?? project.title} logo`} width={64} height={64} className="h-full w-full object-contain" priority />
+          <Reveal className="mb-6">
+            <BrandLogo src={project.logo} alt={`${project.client ?? project.title} logo`} bg={project.logoBg} className="h-20 w-20 rounded-3xl p-3" size={80} priority />
           </Reveal>
         )}
         <Reveal className="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs text-muted">
@@ -144,7 +144,25 @@ async function ProjectDetails({ params }: { params: PageProps<"/projects/[slug]"
         </div>
 
         <div className="mt-28 space-y-28">
-          <TechStack stack={project.stack} />
+          {project.stack.length > 0 && <TechStack stack={project.stack} />}
+          {project.usedBy && (
+            <section aria-labelledby="used-by">
+              <Reveal className="mb-6">
+                <p className="mb-2 font-mono text-sm text-accent">{"// in production"}</p>
+                <h2 id="used-by" className="font-display text-3xl font-bold sm:text-4xl">
+                  Used by
+                </h2>
+              </Reveal>
+              <div className="flex flex-wrap gap-4">
+                {project.usedBy.map((b, i) => (
+                  <Reveal key={b.name} delay={i * 0.08} className="flex items-center gap-4 rounded-2xl border border-line bg-bg-elev/70 py-3 pl-3 pr-6">
+                    <BrandLogo src={b.logo} alt={`${b.name} logo`} bg={b.logoBg} className="h-16 w-16 rounded-xl p-1.5" />
+                    <span className="font-display text-lg font-semibold">{b.name}</span>
+                  </Reveal>
+                ))}
+              </div>
+            </section>
+          )}
           <Gallery title={project.title} images={project.images.slice(1)} mobileImages={project.mobileImages} />
         </div>
 

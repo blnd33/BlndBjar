@@ -60,7 +60,8 @@ export const about = {
 export const agency = {
   name: "Coda Tech",
   role: "Founder & Lead Developer",
-  url: null as string | null, // TODO: e.g. "https://codatech.com"
+  url: "https://coda-agency.net/" as string | null,
+  logo: "/images/logos/coda.webp",
   description:
     "Coda Tech is a digital agency that helps businesses grow with custom websites, web applications and branding. I lead the team from first idea to launch, and keep improving the product after it ships.",
   services: [
@@ -87,13 +88,13 @@ export const skills = {
 };
 
 /** href: optional link for the place. logo: optional round logo in /public/images/logos. */
-export type TimelineItem = { year: string; title: string; place: string; href?: string; logo?: string; text: string };
+export type TimelineItem = { year: string; title: string; place: string; href?: string; logo?: string; logoBg?: "light" | "dark"; text: string };
 
 export const timeline: TimelineItem[] = [
   // TODO: adjust years and add your own milestones
   { year: "2021", title: "Started Computer Science", place: "Nawroz University", href: "https://nawroz.edu.krd/", logo: "/images/logos/nawroz.png", text: "Began my degree and fell in love with building for the web." },
   { year: "2022", title: "First freelance projects", place: "Freelance", text: "Built websites for local businesses and learned how real clients think." },
-  { year: "2024", title: "Founded Coda Tech", place: "Coda Tech", text: "Started my own agency to deliver websites and web apps for businesses." },
+  { year: "2024", title: "Founded Coda Tech", place: "Coda Tech", href: "https://coda-agency.net/", logo: "/images/logos/coda.webp", logoBg: "dark", text: "Started my own agency to deliver websites and web apps for businesses." },
   { year: "2025", title: "Graduated", place: "Nawroz University", href: "https://nawroz.edu.krd/", logo: "/images/logos/nawroz.png", text: "Finished my degree while running Coda Tech." },
   {
     year: "2025 – 2026",
@@ -111,7 +112,7 @@ export const timeline: TimelineItem[] = [
     logo: "/images/logos/krg-dit.jpg",
     text: "Support and maintain IT systems, networks and digital services for the Kurdistan Regional Government.",
   },
-  { year: "Now", title: "Founder & Full Stack Developer", place: "Coda Tech", text: "Leading projects end to end and growing the agency." },
+  { year: "Now", title: "Founder & Full Stack Developer", place: "Coda Tech", href: "https://coda-agency.net/", logo: "/images/logos/coda.webp", logoBg: "dark", text: "Leading projects end to end and growing the agency." },
 ];
 
 export type Project = {
@@ -129,8 +130,12 @@ export type Project = {
   images: string[];
   /** Phone-size screenshots (390×844), shown in phone frames. */
   mobileImages?: string[];
-  /** Client's brand logo (transparent PNG), shown on the card and the project page. */
+  /** Client's brand logo, shown on the card, the cover and the project page. */
   logo?: string;
+  /** Background behind the logo: "light" (white) or "dark" (default). */
+  logoBg?: "light" | "dark";
+  /** Brands/stores that use this product, shown with their logos on the project page. */
+  usedBy?: { name: string; logo: string; logoBg?: "light" | "dark" }[];
   /** Two colors used for the animated placeholder cover when there are no images yet. */
   colors: [string, string];
   featured?: boolean;
@@ -148,24 +153,26 @@ export const projects: Project[] = [
     title: "Lattafa Perfume Business System",
     category: "POS & Retail",
     year: "2026",
-    summary: "A complete perfume business system: point of sale, admin, a delegate (sales rep) app and a luxury B2B wholesale catalogue.",
+    summary: "A complete perfume business system: point of sale, admin, a delegate (sales rep) app, a custom customer menu and a luxury B2B wholesale catalogue.",
     role: "Full stack developer",
     client: "Lattafa perfume business",
     liveUrl: "https://lattafa-system.com/",
     stack: ["Laravel 13", "React", "TypeScript", "Vite", "Tailwind CSS"],
-    images: ["/projects/lattafa-business-system/cover.webp", "/projects/lattafa-business-system/collection.webp", "/projects/lattafa-business-system/admin.webp"],
-    mobileImages: ["/projects/lattafa-business-system/mobile-home.webp", "/projects/lattafa-business-system/mobile-collection.webp"],
+    images: ["/projects/lattafa-business-system/cover.webp", "/projects/lattafa-business-system/menu.webp", "/projects/lattafa-business-system/catalogue.webp", "/projects/lattafa-business-system/catalogue-perfumes.webp", "/projects/lattafa-business-system/admin.webp"],
+    mobileImages: ["/projects/lattafa-business-system/mobile-menu.webp", "/projects/lattafa-business-system/mobile-menu-perfumes.webp", "/projects/lattafa-business-system/mobile-catalogue.webp"],
     logo: "/images/logos/lattafa.png",
     colors: ["#d4a373", "#7c3aed"],
     featured: true,
     overview:
-      "One system runs the whole perfume business: in-store sales, stock, sales reps on the road, and international wholesale buyers.",
+      "One system runs the whole perfume business: in-store sales, stock, sales reps on the road, a custom digital menu for customers, and international wholesale buyers.",
     challenge:
       "Three sales channels (store, delegates and wholesale catalogue) each needed their own stock and pricing rules, and new perfumes had to reach every channel automatically.",
     solution:
       "A Laravel back end with separate React apps for the POS, admin, delegates and catalogue. In the wholesale catalogue, shops and distributors unlock their own USD prices with a private code, and their orders reserve stock until the owner approves them.",
     features: [
       "Point of sale",
+      "Custom customer menu in English, Arabic and Kurdish",
+      "Wholesale catalogue with 240+ perfumes for buyers in Iraq and Turkey",
       "Delegate app with its own inventory",
       "B2B wholesale catalogue with private price codes",
       "Orders that reserve stock and wait for approval",
@@ -184,6 +191,8 @@ export const projects: Project[] = [
     liveUrl: "https://padel-house.net/",
     images: ["/projects/padel-house/cover.webp", "/projects/padel-house/booking.webp", "/projects/padel-house/gaming.webp", "/projects/padel-house/training.webp", "/projects/padel-house/store.webp"],
     mobileImages: ["/projects/padel-house/mobile-home.webp", "/projects/padel-house/mobile-booking.webp"],
+    logo: "/images/logos/padel-house.webp",
+    logoBg: "light",
     colors: ["#f97316", "#1e1b4b"],
     featured: true,
     overview:
@@ -212,6 +221,8 @@ export const projects: Project[] = [
     liveUrl: "https://verda-padel.com/",
     images: ["/projects/verda-padel/cover.webp", "/projects/verda-padel/booking.webp", "/projects/verda-padel/about.webp"],
     mobileImages: ["/projects/verda-padel/mobile-home.webp", "/projects/verda-padel/mobile-booking.webp"],
+    logo: "/images/logos/verda-padel.webp",
+    logoBg: "light",
     colors: ["#d9f99d", "#065f46"],
     featured: true,
     overview: "Verda Padel is open from noon until 4 AM. The site makes it easy to see prices, choose a court and send a booking request.",
@@ -232,6 +243,8 @@ export const projects: Project[] = [
     liveUrl: "https://z-padel.com/",
     images: ["/projects/z-padel/cover.webp", "/projects/z-padel/courts.webp", "/projects/z-padel/booking.webp", "/projects/z-padel/tournaments.webp", "/projects/z-padel/arabic.webp"],
     mobileImages: ["/projects/z-padel/mobile-home.webp", "/projects/z-padel/mobile-booking.webp"],
+    logo: "/images/logos/z-padel.webp",
+    logoBg: "dark",
     colors: ["#d6c3a1", "#1e3a8a"],
     overview: "Z Padel's site handles bookings and adds something extra: players can watch the courts live and ask staff to save a clip of their best point.",
     challenge: "Showing live court video publicly without exposing who is playing.",
@@ -251,6 +264,8 @@ export const projects: Project[] = [
     liveUrl: "https://dlovan-curtains.com/",
     images: ["/projects/dlovan-curtains/cover.png", "/projects/dlovan-curtains/collection.webp"],
     mobileImages: ["/projects/dlovan-curtains/mobile-home.webp", "/projects/dlovan-curtains/mobile-collection.webp"],
+    logo: "/images/logos/dlovan-curtains.webp",
+    logoBg: "dark",
     colors: ["#c9a96e", "#14532d"],
     overview: "A website that presents Dlovan's curtain collections and brings visitors into the showroom.",
     challenge: "Making a showroom business feel premium online and turning visitors into consultation bookings.",
@@ -288,6 +303,12 @@ export const projects: Project[] = [
     liveUrl: "https://mtx-group.net/",
     images: ["/projects/mtx-retail-suite/cover.webp"],
     mobileImages: ["/projects/mtx-retail-suite/mobile-home.webp"],
+    logo: "/images/logos/mtx-retail-suite.webp",
+    logoBg: "dark",
+    usedBy: [
+      { name: "Melora", logo: "/images/logos/melora.webp", logoBg: "light" },
+      { name: "Bangeen Crystal", logo: "/images/logos/bangeen-crystal.webp", logoBg: "light" },
+    ],
     colors: ["#7a2e58", "#a87d2e"],
     overview:
       "MTX Group runs Melora (beauty and cosmetics) and Bangeen Crystal (crystal and glassware). One app serves both, and staff choose the store by clicking its logo.",
@@ -320,6 +341,29 @@ export const projects: Project[] = [
       "Smart notifications: Web Push, inbox, reminders, 4 languages",
       "Map manager with branch pins and geofences across Iraq",
     ],
+  },
+  {
+    slug: "dubai-skin",
+    title: "Dubai Skin",
+    category: "E-commerce",
+    year: "2026",
+    summary: "An online store for Dubai Skin, a luxury skincare brand inspired by the modern beauty of Dubai.",
+    role: "Full stack developer",
+    client: "Dubai Skin Pro Co.",
+    liveUrl: "https://dubaiskin.co/",
+    stack: ["Shopify", "Liquid", "JavaScript", "CSS"],
+    images: ["/projects/dubai-skin/cover.webp", "/projects/dubai-skin/product.webp", "/projects/dubai-skin/about.webp"],
+    mobileImages: ["/projects/dubai-skin/mobile-home.webp", "/projects/dubai-skin/mobile-product.webp"],
+    logo: "/images/logos/dubai-skin.webp",
+    logoBg: "dark",
+    colors: ["#c9a14a", "#1a1a1a"],
+    overview:
+      "Dubai Skin sells a premium facial serum online. The store presents the product with a calm, editorial look that matches the brand.",
+    challenge:
+      "A single hero product has to carry the whole store, so the product page needed to explain the benefits clearly and make buying effortless on any device.",
+    solution:
+      "A custom Shopify storefront with a gold-and-cream design, a focused product page with a sticky add-to-cart bar, and clear pages for how to use the serum, care, shipping and returns.",
+    features: ["Custom Shopify storefront", "Product page with sticky add-to-cart", "Customer accounts and cart", "How-to-use, FAQ and policy pages", "Mobile-first layout"],
   },
   {
     slug: "orthotrack",
@@ -418,6 +462,8 @@ export const projects: Project[] = [
     client: "Padel House, Duhok",
     stack: ["Electron", "React", "TypeScript", ".NET 10", "Python", "Flask"],
     images: [],
+    logo: "/images/logos/gaming-house.webp",
+    logoBg: "dark",
     colors: ["#6366f1", "#ec4899"],
     overview:
       "Each gaming PC runs a locked-down player app. Sessions start, run and are billed through the venue's existing POS.",
@@ -499,6 +545,60 @@ export const projects: Project[] = [
     solution:
       "A Laravel application with role-based access: one sign-in for staff and cashiers, and a separate portal for customers, all in a clean Arabic interface that works on desktop and mobile.",
     features: ["Staff and cashier accounts", "Customer portal", "Role-based access", "Arabic right-to-left interface", "Responsive on desktop and mobile"],
+  },
+  {
+    slug: "roben-kunafa",
+    title: "Roben Kunafa",
+    category: "Website",
+    year: "2026",
+    summary: "A custom digital menu, website and POS system for Roben Kunafa.",
+    role: "Full stack developer",
+    client: "Roben Kunafa",
+    stack: [],
+    images: [],
+    logo: "/images/logos/roben-kunafa.webp",
+    logoBg: "light",
+    colors: ["#b91c3c","#f5deb3"],
+    overview: "Roben Kunafa needed a modern way to show its menu, present the brand online and take orders at the counter.",
+    challenge: "Customers, staff and the owner each needed their own tool, but all of them had to show the same items and prices.",
+    solution: "A digital menu customers open on their phones, a website for the brand and a POS for the counter, all managed from one place.",
+    features: ["Digital menu for customers", "Brand website", "POS system", "One place to manage items and prices"],
+  },
+  {
+    slug: "jango",
+    title: "Jango",
+    category: "Website",
+    year: "2026",
+    summary: "A custom digital menu, website and POS system for Jango.",
+    role: "Full stack developer",
+    client: "Jango",
+    stack: [],
+    images: [],
+    logo: "/images/logos/jango.webp",
+    logoBg: "light",
+    colors: ["#9ca3af","#dc2626"],
+    overview: "Jango needed a modern way to show its menu, present the brand online and take orders at the counter.",
+    challenge: "Customers, staff and the owner each needed their own tool, but all of them had to show the same items and prices.",
+    solution: "A digital menu customers open on their phones, a website for the brand and a POS for the counter, all managed from one place.",
+    features: ["Digital menu for customers", "Brand website", "POS system", "One place to manage items and prices"],
+  },
+  {
+    slug: "harekar-group",
+    title: "Harekar Group",
+    category: "Website",
+    year: "2026",
+    summary: "A custom digital menu, website and POS system for Harekar Group.",
+    role: "Full stack developer",
+    client: "Harekar Group",
+    stack: [],
+    images: [],
+    logo: "/images/logos/harekar-group.webp",
+    logoBg: "dark",
+    colors: ["#d4912a","#1f2937"],
+    overview: "Harekar Group needed a modern way to show its menu, present the brand online and manage sales.",
+    challenge: "Customers, staff and the owner each needed their own tool, but all of them had to show the same items and prices.",
+    solution: "A digital menu customers open on their phones, a website for the brand and a POS for the counter, all managed from one place.",
+    features: ["Digital menu for customers", "Brand website", "POS system", "One place to manage items and prices"],
   },
   {
     slug: "digital-invitations",

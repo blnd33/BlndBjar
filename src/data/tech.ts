@@ -28,6 +28,7 @@ import {
   siReact,
   siRedis,
   siSqlalchemy,
+  siShopify,
   siSqlite,
   siTailwindcss,
   siThreedotjs,
@@ -75,6 +76,7 @@ const catalog: Record<string, TechInfo> = {
   motion: { category: "Frontend" },
   "arabic rtl": { category: "Frontend" },
   "design tokens": { category: "Frontend" },
+  liquid: { category: "Frontend" },
   // Backend
   laravel: { icon: siLaravel, category: "Backend" },
   php: { icon: siPhp, category: "Backend" },
@@ -87,6 +89,7 @@ const catalog: Record<string, TechInfo> = {
   gunicorn: { icon: siGunicorn, category: "Backend" },
   ".net": { icon: siDotnet, category: "Backend" },
   "rest api": { category: "Backend" },
+  shopify: { icon: siShopify, category: "Backend" },
   "pos integration": { category: "Backend" },
   "web push": { category: "Backend" },
   "live video": { category: "Backend" },

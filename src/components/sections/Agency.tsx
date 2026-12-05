@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
 import { ArrowUpRight, Code2, Layers, Palette, Plug, Server, Smartphone } from "lucide-react";
@@ -62,6 +63,11 @@ export default function Agency() {
 
         <div className="mb-14 grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-end">
           <Reveal>
+            {agency.logo && (
+              <div className="mb-6 inline-flex rounded-2xl border border-line bg-black px-6 py-4">
+                <Image src={agency.logo} alt={`${agency.name} logo`} width={512} height={140} className="h-10 w-auto sm:h-12" />
+              </div>
+            )}
             <p className="text-lg leading-relaxed text-muted">{agency.description}</p>
           </Reveal>
           <Reveal delay={0.15} className="flex flex-wrap items-center gap-4 md:justify-end">

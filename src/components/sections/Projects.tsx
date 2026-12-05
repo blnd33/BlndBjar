@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import ProjectCover from "@/components/ProjectCover";
+import BrandLogo from "@/components/BrandLogo";
 import { SectionHeading, TiltCard } from "@/components/ui";
 import { projects, type Project } from "@/data/site";
 
@@ -18,10 +18,13 @@ function ProjectCard({ project, index, large = false }: { project: Project; inde
           <span className="absolute left-3 top-3 rounded-full border border-white/10 bg-black/60 px-3 py-1 font-mono text-[11px] backdrop-blur">
             {project.category}
           </span>
-          {project.logo && (
-            <span className="absolute bottom-3 left-3 grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-black/70 p-2 backdrop-blur">
-              <Image src={project.logo} alt={`${project.client ?? project.title} logo`} width={48} height={48} className="h-full w-full object-contain" />
-            </span>
+          {project.logo && project.images.length > 0 && (
+            <BrandLogo
+              src={project.logo}
+              alt={`${project.client ?? project.title} logo`}
+              bg={project.logoBg}
+              className="absolute bottom-3 left-3 h-14 w-14 rounded-2xl p-2 shadow-lg"
+            />
           )}
           {project.liveUrl && (
             <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-black/60 px-3 py-1 font-mono text-[11px] text-emerald-300 backdrop-blur">

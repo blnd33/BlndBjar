@@ -48,7 +48,7 @@ export default function Journey() {
                       alt=""
                       width={56}
                       height={56}
-                      className="h-14 w-14 shrink-0 rounded-full bg-white object-cover ring-1 ring-line"
+                      className={`h-14 w-14 shrink-0 rounded-full ring-1 ring-line ${t.logoBg === "dark" ? "bg-black object-contain p-1.5" : "bg-white object-cover"}`}
                     />
                   )}
                   <div>
