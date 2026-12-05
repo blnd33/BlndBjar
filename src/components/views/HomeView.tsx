@@ -5,12 +5,13 @@ import Agency from "@/components/sections/Agency";
 import Projects from "@/components/sections/Projects";
 import Journey from "@/components/sections/Journey";
 import Contact from "@/components/sections/Contact";
+import type { Lang } from "@/i18n/config";
 
-export default function Home() {
+export default function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
       <Hero />
-      <TechMarquee />
+      <TechMarquee lang={lang} />
       <About />
       <Agency />
       <Projects />

@@ -3,22 +3,28 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
-import { getProject, projects } from "@/data/site";
+import { projects } from "@/data/site";
+import { localePath, type Lang } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionary";
+import { getContent, getLocalizedProject } from "@/i18n/content";
 import ProjectCover from "@/components/ProjectCover";
 import TechStack from "@/components/TechStack";
 import Gallery from "@/components/Gallery";
 import BrandLogo from "@/components/BrandLogo";
 import { Reveal, SplitText } from "@/components/ui";
 
-export function generateStaticParams() {
+export function projectParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const project = getProject(slug);
+export function projectMetadata(lang: Lang, slug: string): Metadata {
+  const project = getLocalizedProject(lang, slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary };
+  return {
+    title: project.title,
+    description: project.summary,
+    alternates: { languages: { en: `/projects/${slug}`, ar: `/ar/projects/${slug}` } },
+  };
 }
 
 function GithubIcon({ className }: { className?: string }) {
@@ -42,26 +48,29 @@ function ProjectSkeleton() {
   );
 }
 
-export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
+/** A project's page, in either language. `slug` is a promise so the page can stream. */
+export default function ProjectView({ lang, slug }: { lang: Lang; slug: Promise<string> }) {
   return (
     <Suspense fallback={<ProjectSkeleton />}>
-      <ProjectDetails params={params} />
+      <ProjectDetails lang={lang} slug={slug} />
     </Suspense>
   );
 }
 
-async function ProjectDetails({ params }: { params: PageProps<"/projects/[slug]">["params"] }) {
-  const { slug } = await params;
-  const project = getProject(slug);
+async function ProjectDetails({ lang, slug: slugPromise }: { lang: Lang; slug: Promise<string> }) {
+  const slug = await slugPromise;
+  const project = getLocalizedProject(lang, slug);
   if (!project) notFound();
 
-  const index = projects.indexOf(project);
-  const next = projects[(index + 1) % projects.length];
+  const t = dictionaries[lang];
+  const list = getContent(lang).projects;
+  const index = list.findIndex((p) => p.slug === slug);
+  const next = list[(index + 1) % list.length];
 
   const sections = [
-    { label: "Overview", text: project.overview },
-    { label: "The challenge", text: project.challenge },
-    { label: "The solution", text: project.solution },
+    { label: t.project.overview, text: project.overview },
+    { label: t.project.challenge, text: project.challenge },
+    { label: t.project.solution, text: project.solution },
   ];
 
   return (
@@ -73,17 +82,17 @@ async function ProjectDetails({ params }: { params: PageProps<"/projects/[slug]"
       />
 
       <div className="relative mx-auto max-w-6xl px-6">
-        <Link href="/#projects" className="group mb-10 inline-flex items-center gap-2 font-mono text-sm text-muted transition hover:text-accent">
-          <ArrowLeft className="h-4 w-4 transition group-hover:-translate-x-1" /> All projects
+        <Link href={localePath(lang, "/#projects")} className="group mb-10 inline-flex items-center gap-2 font-mono text-sm text-muted transition hover:text-accent">
+          <ArrowLeft className="h-4 w-4 transition group-hover:-translate-x-1 rtl:-scale-x-100 rtl:group-hover:translate-x-1" /> {t.project.allProjects}
         </Link>
 
         {project.logo && (
           <Reveal className="mb-6">
-            <BrandLogo src={project.logo} alt={`${project.client ?? project.title} logo`} bg={project.logoBg} className="h-20 w-20 rounded-3xl p-3" size={80} priority />
+            <BrandLogo src={project.logo} alt={t.project.logo(project.client ?? project.title)} bg={project.logoBg} className="h-20 w-20 rounded-3xl p-3" size={80} priority />
           </Reveal>
         )}
         <Reveal className="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs text-muted">
-          <span className="rounded-full border border-line px-3 py-1 text-accent">{project.category}</span>
+          <span className="rounded-full border border-line px-3 py-1 text-accent">{t.categories[project.category]}</span>
           <span>{project.year}</span>
           {project.client && <span>· {project.client}</span>}
         </Reveal>
@@ -98,12 +107,12 @@ async function ProjectDetails({ params }: { params: PageProps<"/projects/[slug]"
         <Reveal delay={0.4} className="mt-8 flex flex-wrap gap-3">
           {project.liveUrl && (
             <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 px-5 py-3 text-sm font-medium text-black">
-              Live site <ExternalLink className="h-4 w-4" />
+              {t.project.liveSite} <ExternalLink className="h-4 w-4" />
             </a>
           )}
           {project.repoUrl && (
             <a href={project.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-line px-5 py-3 text-sm transition hover:border-accent hover:text-accent">
-              <GithubIcon className="h-4 w-4" /> Source code
+              <GithubIcon className="h-4 w-4" /> {t.project.sourceCode}
             </a>
           )}
         </Reveal>
@@ -115,11 +124,11 @@ async function ProjectDetails({ params }: { params: PageProps<"/projects/[slug]"
         <div className="mt-20 grid gap-16 md:grid-cols-[1fr_2fr]">
           <aside className="space-y-8 md:sticky md:top-28 md:self-start">
             <Reveal>
-              <p className="mb-2 font-mono text-xs uppercase tracking-widest text-accent">My role</p>
+              <p className="mb-2 font-mono text-xs uppercase tracking-widest text-accent">{t.project.myRole}</p>
               <p>{project.role}</p>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">Key features</p>
+              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">{t.project.keyFeatures}</p>
               <ul className="space-y-2">
                 {project.features.map((f) => (
                   <li key={f} className="flex gap-2 text-sm text-muted">
@@ -144,19 +153,19 @@ async function ProjectDetails({ params }: { params: PageProps<"/projects/[slug]"
         </div>
 
         <div className="mt-28 space-y-28">
-          {project.stack.length > 0 && <TechStack stack={project.stack} />}
+          {project.stack.length > 0 && <TechStack lang={lang} stack={project.stack} />}
           {project.usedBy && (
             <section aria-labelledby="used-by">
               <Reveal className="mb-6">
-                <p className="mb-2 font-mono text-sm text-accent">{"// in production"}</p>
+                <p className="mb-2 font-mono text-sm text-accent">{t.project.usedByLabel}</p>
                 <h2 id="used-by" className="font-display text-3xl font-bold sm:text-4xl">
-                  Used by
+                  {t.project.usedBy}
                 </h2>
               </Reveal>
               <div className="flex flex-wrap gap-4">
                 {project.usedBy.map((b, i) => (
-                  <Reveal key={b.name} delay={i * 0.08} className="flex items-center gap-4 rounded-2xl border border-line bg-bg-elev/70 py-3 pl-3 pr-6">
-                    <BrandLogo src={b.logo} alt={`${b.name} logo`} bg={b.logoBg} className="h-16 w-16 rounded-xl p-1.5" />
+                  <Reveal key={b.name} delay={i * 0.08} className="flex items-center gap-4 rounded-2xl border border-line bg-bg-elev/70 py-3 ps-3 pe-6">
+                    <BrandLogo src={b.logo} alt={t.project.logo(b.name)} bg={b.logoBg} className="h-16 w-16 rounded-xl p-1.5" />
                     <span className="font-display text-lg font-semibold">{b.name}</span>
                   </Reveal>
                 ))}
@@ -167,16 +176,16 @@ async function ProjectDetails({ params }: { params: PageProps<"/projects/[slug]"
         </div>
 
         <Link
-          href={`/projects/${next.slug}`}
-          data-cursor="Next"
+          href={localePath(lang, `/projects/${next.slug}`)}
+          data-cursor={t.project.cursorNext}
           className="group mt-28 flex items-center justify-between gap-6 rounded-3xl border border-line bg-bg-elev/60 p-8 transition hover:border-accent/50 sm:p-12"
         >
           <div>
-            <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">Next project</p>
+            <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">{t.project.nextProject}</p>
             <p className="font-display text-3xl font-bold transition group-hover:text-accent sm:text-5xl">{next.title}</p>
           </div>
           <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-line transition group-hover:border-accent group-hover:bg-accent group-hover:text-black">
-            <ArrowRight className="h-5 w-5 transition group-hover:-rotate-45" />
+            <ArrowRight className="h-5 w-5 transition group-hover:-rotate-45 rtl:-scale-x-100 rtl:group-hover:rotate-45" />
           </span>
         </Link>
       </div>

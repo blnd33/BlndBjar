@@ -52,9 +52,11 @@ export function SplitText({
       {...trigger}
       transition={{ staggerChildren: stagger, delayChildren: delay }}
       aria-label={text}
+      // words are separate blocks, so let the text pick its own direction: Latin titles stay left-to-right on Arabic pages
+      dir="auto"
     >
       {words.map((w, i) => (
-        <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.1em] align-bottom">
+        <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.1em] align-bottom rtl:pt-[0.15em] rtl:pb-[0.3em]">
           <motion.span
             className="inline-block"
             variants={{ hidden: { y: "110%" }, show: { y: 0 } }}

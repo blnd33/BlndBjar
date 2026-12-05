@@ -4,23 +4,26 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { SectionHeading } from "@/components/ui";
-import { timeline } from "@/data/site";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export default function Journey() {
+  const { t: dict, content, lang } = useI18n();
+  const { timeline } = content;
+  const flip = lang === "ar" ? -1 : 1;
   const ref = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
 
   return (
     <section id="journey" className="relative mx-auto max-w-6xl px-6 py-28 sm:py-36">
-      <SectionHeading index="04" label="Journey" title="How I got here." />
+      <SectionHeading index="04" label={dict.journey.label} title={dict.journey.title} />
 
-      <ol ref={ref} className="relative ml-3 md:ml-0">
+      <ol ref={ref} className="relative ms-3 md:ms-0">
         {/* track + animated progress line */}
-        <div className="absolute bottom-0 left-0 top-0 w-px bg-line md:left-1/2" />
+        <div className="absolute bottom-0 start-0 top-0 w-px bg-line md:start-1/2" />
         <motion.div
           style={{ scaleY }}
-          className="absolute bottom-0 left-0 top-0 w-px origin-top bg-gradient-to-b from-accent to-accent-2 md:left-1/2"
+          className="absolute bottom-0 start-0 top-0 w-px origin-top bg-gradient-to-b from-accent to-accent-2 md:start-1/2"
         />
 
         {timeline.map((t, i) => {
@@ -32,14 +35,14 @@ export default function Journey() {
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true, margin: "-40% 0px" }}
                 transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                className="absolute left-0 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_0_6px_var(--bg),0_0_20px_var(--accent)] md:left-1/2"
+                className="absolute start-0 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_0_6px_var(--bg),0_0_20px_var(--accent)] rtl:translate-x-1/2 md:start-1/2"
               />
               <motion.div
-                initial={{ opacity: 0, x: right ? 40 : -40 }}
+                initial={{ opacity: 0, x: (right ? 40 : -40) * flip }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className={`pl-8 md:pl-0 ${right ? "md:col-start-2" : "md:text-right"}`}
+                className={`ps-8 md:ps-0 ${right ? "md:col-start-2" : "md:text-end"}`}
               >
                 <div className={`flex items-center gap-4 ${right ? "" : "md:flex-row-reverse"}`}>
                   {t.logo && (
@@ -65,7 +68,7 @@ export default function Journey() {
                     </p>
                   </div>
                 </div>
-                <p className={`mt-3 max-w-md text-muted ${right ? "" : "md:ml-auto"}`}>{t.text}</p>
+                <p className={`mt-3 max-w-md text-muted ${right ? "" : "md:ms-auto"}`}>{t.text}</p>
               </motion.div>
             </li>
           );

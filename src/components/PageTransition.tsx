@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 /** Page transition: each route fades and slides in. */
-export default function Template({ children }: { children: React.ReactNode }) {
+export default function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}

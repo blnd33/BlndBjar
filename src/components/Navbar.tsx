@@ -2,18 +2,41 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { Languages } from "lucide-react";
 import { profile } from "@/data/site";
+import { switchPath } from "@/i18n/config";
+import { useI18n } from "@/i18n/I18nProvider";
 
-const links = [
-  { href: "/#about", label: "About" },
-  { href: "/#agency", label: "Coda Tech" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#journey", label: "Journey" },
-  { href: "/#contact", label: "Contact" },
-];
+/** Link to the same page in the other language. A plain <a>: each language has its own root layout. */
+function LanguageSwitch({ className = "" }: { className?: string }) {
+  const { lang, t } = useI18n();
+  const pathname = usePathname();
+  const other = lang === "en" ? "ar" : "en";
+  return (
+    <a
+      href={switchPath(pathname, other)}
+      hrefLang={other}
+      lang={other}
+      aria-label={t.nav.switchAria}
+      className={`inline-flex items-center gap-1.5 rounded-xl border border-line px-3 py-2 text-sm transition hover:border-accent hover:text-accent ${className}`}
+    >
+      <Languages className="h-4 w-4" aria-hidden />
+      {t.nav.switchLabel}
+    </a>
+  );
+}
 
 export default function Navbar() {
+  const { t, path, lang } = useI18n();
+  const links = [
+    { href: path("/#about"), label: t.nav.about },
+    { href: path("/#agency"), label: t.nav.agency },
+    { href: path("/#projects"), label: t.nav.projects },
+    { href: path("/#journey"), label: t.nav.journey },
+    { href: path("/#contact"), label: t.nav.contact },
+  ];
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -24,6 +47,9 @@ export default function Navbar() {
     setHidden(y > prev && y > 200 && !open);
     setScrolled(y > 20);
   });
+
+  // the menu button sits at the end of the bar: right in English, left in Arabic
+  const corner = lang === "ar" ? "0%" : "100%";
 
   return (
     <>
@@ -37,7 +63,7 @@ export default function Navbar() {
             scrolled ? "border-line bg-bg/70 backdrop-blur-xl" : "border-transparent"
           }`}
         >
-          <Link href="/" className="group flex items-center gap-2 font-mono text-sm">
+          <Link href={path("/")} dir="ltr" className="group flex items-center gap-2 font-mono text-sm">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 font-display font-bold text-black">
               {profile.initials}
             </span>
@@ -62,14 +88,15 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-3">
+            <LanguageSwitch />
             <Link
-              href="/#contact"
+              href={path("/#contact")}
               className="hidden rounded-xl bg-fg px-4 py-2 text-sm font-medium text-black transition hover:bg-accent sm:inline-block"
             >
-              Let&apos;s talk
+              {t.nav.letsTalk}
             </Link>
             <button
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={open}
               onClick={() => setOpen((o) => !o)}
               className="relative h-10 w-10 rounded-xl border border-line md:hidden"
@@ -88,16 +115,16 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ clipPath: "circle(0% at 100% 0%)" }}
-            animate={{ clipPath: "circle(150% at 100% 0%)" }}
-            exit={{ clipPath: "circle(0% at 100% 0%)" }}
+            initial={{ clipPath: `circle(0% at ${corner} 0%)` }}
+            animate={{ clipPath: `circle(150% at ${corner} 0%)` }}
+            exit={{ clipPath: `circle(0% at ${corner} 0%)` }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-40 flex flex-col justify-center bg-bg-elev px-8 md:hidden"
           >
             {links.map((l, i) => (
               <motion.div
                 key={l.href}
-                initial={{ opacity: 0, x: 40 }}
+                initial={{ opacity: 0, x: lang === "ar" ? -40 : 40 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 + i * 0.07 }}
               >
@@ -106,7 +133,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className="block py-3 font-display text-4xl font-bold"
                 >
-                  <span className="mr-3 font-mono text-sm text-accent">0{i + 1}</span>
+                  <span className="me-3 font-mono text-sm text-accent">0{i + 1}</span>
                   {l.label}
                 </Link>
               </motion.div>

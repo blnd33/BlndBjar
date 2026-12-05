@@ -2,6 +2,8 @@ import { Boxes } from "lucide-react";
 import type { SimpleIcon } from "simple-icons";
 import { Reveal } from "@/components/ui";
 import { getTech, groupStack, techColor } from "@/data/tech";
+import type { Lang } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionary";
 
 /** A technology's logo (brand color), or a generic icon when there's no logo for it. */
 export function TechLogo({ icon, className = "h-5 w-5" }: { icon?: SimpleIcon; className?: string }) {
@@ -19,24 +21,25 @@ export function TechIcon({ name, className }: { name: string; className?: string
 }
 
 /** "Built with" section: the project's stack grouped into Frontend / Backend / Database / … */
-export default function TechStack({ stack }: { stack: string[] }) {
+export default function TechStack({ lang, stack }: { lang: Lang; stack: string[] }) {
   const groups = groupStack(stack);
+  const t = dictionaries[lang];
   return (
     <section aria-labelledby="built-with">
       <Reveal className="mb-6 flex items-end justify-between gap-4">
         <div>
-          <p className="mb-2 font-mono text-sm text-accent">{"// tech stack"}</p>
+          <p className="mb-2 font-mono text-sm text-accent">{t.project.techLabel}</p>
           <h2 id="built-with" className="font-display text-3xl font-bold sm:text-4xl">
-            Built with
+            {t.project.builtWith}
           </h2>
         </div>
-        <p className="font-mono text-xs text-muted">{stack.length} technologies</p>
+        <p className="font-mono text-xs text-muted">{t.project.technologies(stack.length)}</p>
       </Reveal>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g, gi) => (
           <Reveal key={g.category} delay={gi * 0.08} className="rounded-2xl border border-line bg-bg-elev/70 p-5">
-            <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">{g.category}</p>
+            <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">{t.techCategories[g.category]}</p>
             <ul className="space-y-2">
               {g.items.map((t) => (
                 <li

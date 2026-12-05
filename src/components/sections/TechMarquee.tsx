@@ -1,4 +1,6 @@
 import { skills } from "@/data/site";
+import type { Lang } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionary";
 
 function Row({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
   const doubled = [...items, ...items];
@@ -20,10 +22,10 @@ function Row({ items, reverse = false }: { items: string[]; reverse?: boolean })
   );
 }
 
-export default function TechMarquee() {
+export default function TechMarquee({ lang }: { lang: Lang }) {
   const half = Math.ceil(skills.marquee.length / 2);
   return (
-    <section aria-label="Tech stack" className="space-y-4 border-y border-line py-10">
+    <section aria-label={dictionaries[lang].marqueeAria} dir="ltr" className="space-y-4 border-y border-line py-10">
       <Row items={skills.marquee.slice(0, half)} />
       <Row items={skills.marquee.slice(half)} reverse />
     </section>

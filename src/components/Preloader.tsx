@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { profile } from "@/data/site";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** Intro screen: counts to 100, shows the name, then slides away. Shown once per browser session. */
 export default function Preloader() {
+  const { t, content } = useI18n();
+  const { profile } = content;
   const [show, setShow] = useState(true);
   const [count, setCount] = useState(0);
 
@@ -47,7 +49,7 @@ export default function Preloader() {
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
         >
           <div className="flex items-center justify-between font-mono text-xs text-muted">
-            <span>{"// initializing portfolio"}</span>
+            <span>{t.preloader.init}</span>
             <span>{profile.role}</span>
           </div>
 
@@ -70,7 +72,7 @@ export default function Preloader() {
             <div className="h-px flex-1 bg-line">
               <div className="h-px bg-accent transition-[width] duration-75" style={{ width: `${count}%` }} />
             </div>
-            <span className="ml-6 font-display text-6xl font-bold tabular-nums sm:text-8xl">
+            <span dir="ltr" className="ms-6 font-display text-6xl font-bold tabular-nums sm:text-8xl">
               {count}
               <span className="text-accent">%</span>
             </span>

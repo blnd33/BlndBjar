@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { GraduationCap } from "lucide-react";
 import { Reveal, SectionHeading } from "@/components/ui";
-import { about, skills } from "@/data/site";
+import { useI18n } from "@/i18n/I18nProvider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -49,7 +49,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
     return () => c.stop();
   }, [inView, value]);
   return (
-    <span ref={ref} className="tabular-nums">
+    <span ref={ref} dir="ltr" className="tabular-nums">
       {n}
       <span className="text-accent">{suffix}</span>
     </span>
@@ -57,9 +57,11 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 }
 
 export default function About() {
+  const { t, content } = useI18n();
+  const { about, skills } = content;
   return (
     <section id="about" className="relative mx-auto max-w-6xl px-6 py-28 sm:py-36">
-      <SectionHeading index="01" label="About me" title="Building the web, end to end." />
+      <SectionHeading index="01" label={t.about.label} title={t.about.title} />
 
       <div className="grid gap-16 md:grid-cols-[1.4fr_1fr]">
         <div className="space-y-8">

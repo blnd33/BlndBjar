@@ -19,7 +19,7 @@ export default function ProjectCover({
     return (
       <Image
         src={project.images[0]}
-        alt={`${project.title} screenshot`}
+        alt={project.title}
         fill
         priority={priority}
         sizes={sizes}
@@ -39,7 +39,7 @@ export default function ProjectCover({
             project.logoBg === "light" ? "border-black/5 bg-white" : "border-white/10 bg-black/80"
           }`}
         >
-          <Image src={project.logo} alt={`${project.client ?? project.title} logo`} width={256} height={256} priority={priority} className="h-full w-full object-contain" />
+          <Image src={project.logo} alt={project.client ?? project.title} width={256} height={256} priority={priority} className="h-full w-full object-contain" />
         </div>
       </div>
     );
@@ -55,7 +55,7 @@ export default function ProjectCover({
           <span className="h-2 w-2 rounded-full bg-red-400/70" />
           <span className="h-2 w-2 rounded-full bg-yellow-400/70" />
           <span className="h-2 w-2 rounded-full bg-green-400/70" />
-          <span className="ml-3 h-3 flex-1 rounded bg-white/5" />
+          <span className="ms-3 h-3 flex-1 rounded bg-white/5" />
         </div>
         <div className="space-y-3 p-4">
           <div className="h-3 w-1/2 rounded" style={{ background: `linear-gradient(90deg, ${c1}, ${c2})` }} />

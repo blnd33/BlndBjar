@@ -6,9 +6,10 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight, MapPin } from "lucide-react";
 import ParticleField from "@/components/ParticleField";
 import { Magnetic, SplitText, TiltCard } from "@/components/ui";
-import { profile } from "@/data/site";
+import { useI18n } from "@/i18n/I18nProvider";
 
 function TypingRoles() {
+  const { profile } = useI18n().content;
   const [i, setI] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -28,7 +29,7 @@ function TypingRoles() {
       done ? 1800 : deleting ? 35 : 70,
     );
     return () => clearTimeout(timeout);
-  }, [text, deleting, i]);
+  }, [text, deleting, i, profile.roles]);
 
   return (
     <span className="font-mono text-accent">
@@ -39,8 +40,10 @@ function TypingRoles() {
 }
 
 function Portrait() {
+  const { t, content } = useI18n();
+  const { profile, agency } = content;
   return (
-    <TiltCard className="relative aspect-[4/5] w-full max-w-sm rounded-[2rem]" max={8} data-cursor="Hi!">
+    <TiltCard className="relative aspect-[4/5] w-full max-w-sm rounded-[2rem]" max={8} data-cursor={t.hero.cursorHi}>
       {/* rotating gradient border */}
       <div className="absolute -inset-px overflow-hidden rounded-[2rem]">
         <div className="conic-border absolute -inset-[50%]" />
@@ -69,7 +72,7 @@ function Portrait() {
             <span className="text-gradient relative font-display text-[9rem] font-bold leading-none">
               {profile.initials}
             </span>
-            <span className="absolute bottom-6 font-mono text-[11px] text-muted">{"/* your photo goes here */"}</span>
+            <span className="absolute bottom-6 font-mono text-[11px] text-muted">{t.hero.photoHint}</span>
           </div>
         )}
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg/90 to-transparent" />
@@ -79,23 +82,26 @@ function Portrait() {
       <motion.div
         animate={{ y: [0, -10, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -left-6 top-10 rounded-xl border border-line bg-bg/80 px-3 py-2 font-mono text-xs backdrop-blur-md"
+        dir="ltr"
+        className="absolute -start-6 top-10 rounded-xl border border-line bg-bg/80 px-3 py-2 font-mono text-xs backdrop-blur-md"
       >
         <span className="text-accent">{"<"}</span>fullstack<span className="text-accent">{" />"}</span>
       </motion.div>
       <motion.div
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -right-5 bottom-16 rounded-xl border border-line bg-bg/80 px-3 py-2 text-xs backdrop-blur-md"
+        className="absolute -end-5 bottom-16 rounded-xl border border-line bg-bg/80 px-3 py-2 text-xs backdrop-blur-md"
       >
-        <span className="font-display font-bold">Coda Tech</span>
-        <span className="block font-mono text-[10px] text-muted">founder</span>
+        <span className="font-display font-bold">{agency.name}</span>
+        <span className="block font-mono text-[10px] text-muted">{t.hero.founder}</span>
       </motion.div>
     </TiltCard>
   );
 }
 
 export default function Hero() {
+  const { t, content } = useI18n();
+  const { profile } = content;
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
@@ -125,17 +131,17 @@ export default function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
-              Available for new projects
+              {t.hero.available}
             </motion.div>
           )}
 
-          <p className="mb-3 font-mono text-sm text-muted">
+          <p dir="ltr" className="mb-3 font-mono text-sm text-muted rtl:text-right">
             <span className="text-accent">const</span> developer = <span className="text-emerald-300">&quot;</span>
           </p>
           <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
-            <SplitText text="Blnd Bjar" animateOnMount delay={0.2} />
+            <SplitText text={t.hero.firstName} animateOnMount delay={0.2} />
             <br />
-            <SplitText text="Ismail" className="text-gradient" animateOnMount delay={0.4} />
+            <SplitText text={t.hero.lastName} className="text-gradient" animateOnMount delay={0.4} />
           </h1>
 
           <motion.p
@@ -168,8 +174,8 @@ export default function Hero() {
                 href="#projects"
                 className="group inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-accent to-accent-2 px-6 py-3.5 font-medium text-black shadow-[0_0_40px_-10px_var(--accent)]"
               >
-                View my work
-                <ArrowDownRight className="h-4 w-4 transition group-hover:rotate-[-45deg]" />
+                {t.hero.viewWork}
+                <ArrowDownRight className="h-4 w-4 transition group-hover:rotate-[-45deg] rtl:-scale-x-100 rtl:group-hover:rotate-45" />
               </a>
             </Magnetic>
             <Magnetic>
@@ -177,7 +183,7 @@ export default function Hero() {
                 href="#contact"
                 className="inline-flex items-center gap-2 rounded-2xl border border-line px-6 py-3.5 font-medium transition hover:border-accent hover:text-accent"
               >
-                Contact me
+                {t.hero.contactMe}
               </a>
             </Magnetic>
             <span className="flex items-center gap-1.5 font-mono text-xs text-muted">
@@ -198,13 +204,13 @@ export default function Hero() {
 
       <motion.a
         href="#about"
-        aria-label="Scroll down"
+        aria-label={t.hero.scrollAria}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.8 }}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-muted md:flex"
       >
-        scroll
+        {t.hero.scroll}
         <span className="relative h-10 w-px overflow-hidden bg-line">
           <motion.span
             className="absolute inset-x-0 top-0 h-1/2 bg-accent"

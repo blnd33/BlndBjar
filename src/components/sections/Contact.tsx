@@ -3,19 +3,22 @@
 import { useState } from "react";
 import { Check, Copy, MessageCircle, Phone, Send } from "lucide-react";
 import { Magnetic, Reveal, SectionHeading } from "@/components/ui";
-import { profile } from "@/data/site";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /**
  * The form opens the visitor's email app with the message pre-filled (no back end needed).
  * Later you can swap this for a Server Action that sends mail through Resend.
  */
 export default function Contact() {
+  const { t: dict, content } = useI18n();
+  const t = dict.contact;
+  const { profile } = content;
   const [copied, setCopied] = useState(false);
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const subject = `Project inquiry from ${data.get("name")}`;
+    const subject = t.subject(String(data.get("name")));
     const body = `${data.get("message")}\n\n— ${data.get("name")} (${data.get("email")})`;
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
@@ -35,20 +38,20 @@ export default function Contact() {
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-80 w-[700px] -translate-x-1/2 rounded-full bg-accent-2/15 blur-[120px]" />
 
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading index="05" label="Contact" title="Let's build something great." />
+        <SectionHeading index="05" label={t.label} title={t.title} />
 
         <div className="grid gap-12 md:grid-cols-2">
           <Reveal className="space-y-8">
             <p className="text-lg leading-relaxed text-muted">
-              Have a project in mind, need a developer for your team, or want to work with Coda Tech? Send me a message.
-              I usually reply within 24 hours.
+              {t.intro}
             </p>
 
             <div>
-              <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">Email</p>
+              <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">{t.email}</p>
               <button
                 onClick={copy}
-                aria-label={`Copy email address ${profile.email}`}
+                aria-label={t.copyAria(profile.email)}
+                dir="ltr"
                 className="group flex items-center gap-3 break-all text-left font-display text-xl font-semibold transition hover:text-accent sm:text-3xl"
               >
                 {profile.email}
@@ -58,11 +61,11 @@ export default function Contact() {
                   <Copy className="h-5 w-5 shrink-0 opacity-40 group-hover:opacity-100" />
                 )}
               </button>
-              {copied && <p className="mt-1 font-mono text-xs text-emerald-400">Copied to clipboard</p>}
+              {copied && <p className="mt-1 font-mono text-xs text-emerald-400">{t.copied}</p>}
             </div>
 
             <div>
-              <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">Phone & WhatsApp</p>
+              <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">{t.phone}</p>
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={`tel:+${profile.whatsapp}`}
@@ -79,13 +82,13 @@ export default function Contact() {
                   className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm text-emerald-300 transition hover:bg-emerald-400 hover:text-black"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Chat on WhatsApp
+                  {t.whatsapp}
                 </a>
               </div>
             </div>
 
             <div>
-              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted">Socials</p>
+              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted">{t.socials}</p>
               <ul className="flex flex-wrap gap-3">
                 {profile.socials.map((s) => (
                   <li key={s.label}>
@@ -111,28 +114,28 @@ export default function Contact() {
                 <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
-                <span className="ml-3 font-mono text-xs text-muted">new-message.ts</span>
+                <span className="ms-3 font-mono text-xs text-muted">new-message.ts</span>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="space-y-1.5">
-                  <span className="font-mono text-xs text-muted">name</span>
-                  <input name="name" required placeholder="Your name" className={field} />
+                  <span className="font-mono text-xs text-muted">{t.name}</span>
+                  <input name="name" required placeholder={t.namePh} className={field} />
                 </label>
                 <label className="space-y-1.5">
-                  <span className="font-mono text-xs text-muted">email</span>
-                  <input name="email" type="email" required placeholder="you@company.com" className={field} />
+                  <span className="font-mono text-xs text-muted">{t.emailLabel}</span>
+                  <input name="email" type="email" dir="ltr" required placeholder={t.emailPh} className={field} />
                 </label>
               </div>
               <label className="block space-y-1.5">
-                <span className="font-mono text-xs text-muted">message</span>
-                <textarea name="message" required rows={5} placeholder="Tell me about your project…" className={`${field} resize-none`} />
+                <span className="font-mono text-xs text-muted">{t.message}</span>
+                <textarea name="message" required rows={5} placeholder={t.messagePh} className={`${field} resize-none`} />
               </label>
               <button
                 type="submit"
                 className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 py-3.5 font-medium text-black transition hover:shadow-[0_0_40px_-8px_var(--accent)]"
               >
-                Send message
-                <Send className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+                {t.send}
+                <Send className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
               </button>
             </form>
           </Reveal>
