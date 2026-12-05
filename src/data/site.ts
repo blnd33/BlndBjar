@@ -605,18 +605,21 @@ export const projects: Project[] = [
     title: "Roben Kunafa",
     category: "Website",
     year: "2026",
-    summary: "A custom digital menu, website and POS system for Roben Kunafa.",
+    summary: "A digital menu, website and POS system for Roben Kunafa, a kunafa and burger restaurant.",
     role: "Full stack developer",
     client: "Roben Kunafa",
     stack: [],
     images: [],
     logo: "/images/logos/roben-kunafa.webp",
     logoBg: "light",
-    colors: ["#b91c3c","#f5deb3"],
-    overview: "Roben Kunafa needed a modern way to show its menu, present the brand online and take orders at the counter.",
-    challenge: "Customers, staff and the owner each needed their own tool, but all of them had to show the same items and prices.",
-    solution: "A digital menu customers open on their phones, a website for the brand and a POS for the counter, all managed from one place.",
-    features: ["Digital menu for customers", "Brand website", "POS system", "One place to manage items and prices"],
+    colors: ["#b91c3c", "#f5deb3"],
+    overview:
+      "Roben Kunafa is a restaurant that serves kunafa and burgers. It needed a modern way to show its menu, present the brand online and take orders at the counter.",
+    challenge:
+      "Two very different menus, sweet kunafa and savoury burgers, had to be easy to browse, and the menu, the website and the counter all had to show the same items and prices.",
+    solution:
+      "A digital menu customers open on their phones, a brand website, and a POS for the counter, all managed from one place so a price change shows up everywhere at once.",
+    features: ["Digital menu for kunafa and burgers", "Brand website", "POS system for the counter", "One place to manage items and prices"],
   },
   {
     slug: "digital-invitations",
