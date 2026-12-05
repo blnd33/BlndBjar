@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { getProject, projects } from "@/data/site";
 import ProjectCover from "@/components/ProjectCover";
+import TechStack from "@/components/TechStack";
+import Gallery from "@/components/Gallery";
 import { Reveal, SplitText } from "@/components/ui";
 
 export function generateStaticParams() {
@@ -112,16 +113,6 @@ async function ProjectDetails({ params }: { params: PageProps<"/projects/[slug]"
               <p>{project.role}</p>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">Tech stack</p>
-              <ul className="flex flex-wrap gap-2">
-                {project.stack.map((s) => (
-                  <li key={s} className="rounded-lg border border-line bg-bg-elev px-3 py-1.5 font-mono text-xs">
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal delay={0.2}>
               <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">Key features</p>
               <ul className="space-y-2">
                 {project.features.map((f) => (
@@ -143,13 +134,12 @@ async function ProjectDetails({ params }: { params: PageProps<"/projects/[slug]"
                 <p className="text-xl leading-relaxed text-fg/85">{s.text}</p>
               </Reveal>
             ))}
-
-            {project.images.slice(1).map((src, i) => (
-              <Reveal key={src} className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line">
-                <Image src={src} alt={`${project.title} screenshot ${i + 2}`} fill sizes="(max-width: 768px) 100vw, 760px" className="object-cover object-top" />
-              </Reveal>
-            ))}
           </div>
+        </div>
+
+        <div className="mt-28 space-y-28">
+          <TechStack stack={project.stack} />
+          <Gallery title={project.title} images={project.images.slice(1)} mobileImages={project.mobileImages} />
         </div>
 
         <Link

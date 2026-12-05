@@ -42,7 +42,15 @@ export default function Journey() {
               >
                 <span className="font-mono text-sm text-accent">{t.year}</span>
                 <h3 className="mt-1 font-display text-2xl font-semibold">{t.title}</h3>
-                <p className="font-mono text-xs uppercase tracking-widest text-muted">{t.place}</p>
+                <p className="font-mono text-xs uppercase tracking-widest text-muted">
+                  {t.href ? (
+                    <a href={t.href} target="_blank" rel="noreferrer" className="underline decoration-line underline-offset-4 transition hover:text-accent">
+                      {t.place} ↗
+                    </a>
+                  ) : (
+                    t.place
+                  )}
+                </p>
                 <p className={`mt-3 max-w-md text-muted ${right ? "" : "md:ml-auto"}`}>{t.text}</p>
               </motion.div>
             </li>

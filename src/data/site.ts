@@ -43,6 +43,7 @@ export const about = {
   paragraphs: [
     "I'm a full stack developer who loves turning ideas into products people actually enjoy using. I work across the whole stack, from database design and APIs to animated, accessible front ends.",
     "I graduated from Nawroz University in 2025, and I founded Coda Tech, an agency that builds websites, web apps and digital products for businesses.",
+    "After working as an IT & Lab Assistant at RAND Institute, I joined the Kurdistan Regional Government's Department of Information Technology (KRG DIT) as an IT Specialist in 2026.",
   ],
   stats: [
     { value: 20, suffix: "+", label: "Projects shipped" }, // TODO: real numbers
@@ -85,7 +86,8 @@ export const skills = {
   ],
 };
 
-export type TimelineItem = { year: string; title: string; place: string; text: string };
+/** href: optional link for the place (website or Instagram). */
+export type TimelineItem = { year: string; title: string; place: string; href?: string; text: string };
 
 export const timeline: TimelineItem[] = [
   // TODO: adjust years and add your own milestones
@@ -93,6 +95,20 @@ export const timeline: TimelineItem[] = [
   { year: "2022", title: "First freelance projects", place: "Freelance", text: "Built websites for local businesses and learned how real clients think." },
   { year: "2024", title: "Founded Coda Tech", place: "Coda Tech", text: "Started my own agency to deliver websites and web apps for businesses." },
   { year: "2025", title: "Graduated", place: "Nawroz University", text: "Finished my degree while running Coda Tech." },
+  {
+    year: "2025 – 2026",
+    title: "IT & Lab Assistant",
+    place: "RAND Institute",
+    href: "https://www.instagram.com/rand_institute/",
+    text: "Looked after the institute's computers, network and labs, and helped students and staff during lab sessions.",
+  },
+  {
+    year: "2026 – Now",
+    title: "IT Specialist",
+    place: "KRG · Department of Information Technology",
+    href: "https://www.instagram.com/krg.dit/",
+    text: "Working on IT systems and infrastructure for the Kurdistan Regional Government.",
+  },
   { year: "Now", title: "Founder & Full Stack Developer", place: "Coda Tech", text: "Leading projects end to end and growing the agency." },
 ];
 
@@ -109,6 +125,8 @@ export type Project = {
   repoUrl?: string;
   /** Screenshots in /public/projects/<slug>/... — the first one is the cover. */
   images: string[];
+  /** Phone-size screenshots (390×844), shown in phone frames. */
+  mobileImages?: string[];
   /** Two colors used for the animated placeholder cover when there are no images yet. */
   colors: [string, string];
   featured?: boolean;
@@ -131,7 +149,8 @@ export const projects: Project[] = [
     client: "Padel House, Duhok",
     stack: ["Python", "Flask", "Cloudflare", "POS integration"],
     liveUrl: "https://padel-house.net/",
-    images: ["/projects/padel-house/cover.png"],
+    images: ["/projects/padel-house/cover.webp", "/projects/padel-house/booking.webp", "/projects/padel-house/gaming.webp", "/projects/padel-house/training.webp", "/projects/padel-house/store.webp"],
+    mobileImages: ["/projects/padel-house/mobile-home.webp", "/projects/padel-house/mobile-booking.webp"],
     colors: ["#f97316", "#1e1b4b"],
     featured: true,
     overview:
@@ -158,7 +177,8 @@ export const projects: Project[] = [
     client: "Verda Padel",
     stack: ["Python", "Flask", "Nginx", "Ubuntu"],
     liveUrl: "https://verda-padel.com/",
-    images: ["/projects/verda-padel/cover.png"],
+    images: ["/projects/verda-padel/cover.webp", "/projects/verda-padel/booking.webp", "/projects/verda-padel/about.webp"],
+    mobileImages: ["/projects/verda-padel/mobile-home.webp", "/projects/verda-padel/mobile-booking.webp"],
     colors: ["#d9f99d", "#065f46"],
     featured: true,
     overview: "Verda Padel is open from noon until 4 AM. The site makes it easy to see prices, choose a court and send a booking request.",
@@ -177,7 +197,8 @@ export const projects: Project[] = [
     client: "Z Padel, Duhok",
     stack: ["Bootstrap 5", "JavaScript", "Live video", "Cloudflare"],
     liveUrl: "https://z-padel.com/",
-    images: ["/projects/z-padel/cover.png"],
+    images: ["/projects/z-padel/cover.webp", "/projects/z-padel/courts.webp", "/projects/z-padel/booking.webp", "/projects/z-padel/tournaments.webp", "/projects/z-padel/arabic.webp"],
+    mobileImages: ["/projects/z-padel/mobile-home.webp", "/projects/z-padel/mobile-booking.webp"],
     colors: ["#d6c3a1", "#1e3a8a"],
     overview: "Z Padel's site handles bookings and adds something extra: players can watch the courts live and ask staff to save a clip of their best point.",
     challenge: "Showing live court video publicly without exposing who is playing.",
@@ -195,7 +216,8 @@ export const projects: Project[] = [
     client: "Dlovan Curtain",
     stack: ["Node.js", "Express", "JavaScript", "Nginx"],
     liveUrl: "https://dlovan-curtains.com/",
-    images: ["/projects/dlovan-curtains/cover.png"],
+    images: ["/projects/dlovan-curtains/cover.png", "/projects/dlovan-curtains/collection.webp"],
+    mobileImages: ["/projects/dlovan-curtains/mobile-home.webp", "/projects/dlovan-curtains/mobile-collection.webp"],
     colors: ["#c9a96e", "#14532d"],
     overview: "A website that presents Dlovan's curtain collections and brings visitors into the showroom.",
     challenge: "Making a showroom business feel premium online and turning visitors into consultation bookings.",
@@ -213,7 +235,8 @@ export const projects: Project[] = [
     client: "MayiOil",
     stack: ["Vite", "JavaScript", "Arabic RTL", "Cloudflare"],
     liveUrl: "https://mayi-oil.com/login",
-    images: ["/projects/mayi-oil/cover.png"],
+    images: ["/projects/mayi-oil/cover.webp"],
+    mobileImages: ["/projects/mayi-oil/mobile-login.webp"],
     colors: ["#ef4444", "#3b82f6"],
     overview: "MayiOil runs the daily operations of a fuel station.",
     challenge: "TODO: describe the main challenge (e.g. shift handovers, fuel stock, cash).",
@@ -230,7 +253,8 @@ export const projects: Project[] = [
     client: "MTX Group",
     stack: ["Electron", "JavaScript", "IndexedDB", "Node.js", "PWA"],
     liveUrl: "https://mtx-group.net/",
-    images: ["/projects/mtx-retail-suite/cover.png"],
+    images: ["/projects/mtx-retail-suite/cover.webp"],
+    mobileImages: ["/projects/mtx-retail-suite/mobile-home.webp"],
     colors: ["#7a2e58", "#a87d2e"],
     overview:
       "MTX Group runs Melora (beauty and cosmetics) and Bangeen Crystal (crystal and glassware). One app serves both, and staff choose the store by clicking its logo.",
