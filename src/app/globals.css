@@ -1,45 +1,438 @@
 @import "tailwindcss";
 
-/* ── Theme ─────────────────────────────────────────────
-   Change --accent / --accent-2 to match the Coda Tech brand. */
+/* ── The site hoarding ─────────────────────────────────
+   Daylight on a Duhok street: yellow hoarding, concrete ground,
+   white project boards in asphalt frames, blue drawing lines. */
 :root {
-  --bg: #05070a;
-  --bg-elev: #0b0f15;
-  --fg: #e6edf3;
-  --muted: #8b98a8;
-  --line: rgba(255, 255, 255, 0.08);
-  --accent: #22d3ee;
-  --accent-2: #8b5cf6;
+  --yellow: #ffc21a;
+  --asphalt: #17181a;
+  --asphalt-2: #2a2c30;
+  --concrete: #e4e1da;
+  --concrete-2: #d2cec4;
+  --board: #f7f6f2;
+  --ink: #17181a;
+  --ink-2: #484a4f;
+  --blue: #1f4fbf;
+  --blue-soft: rgba(31, 79, 191, 0.14);
+  --amber: #ff7a00;
+  --rule: rgba(23, 24, 26, 0.16);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --panel: 248px;
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-bg-elev: var(--bg-elev);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
-  --font-sans: var(--font-geist-sans);
+  --color-yellow: var(--yellow);
+  --color-asphalt: var(--asphalt);
+  --color-asphalt-2: var(--asphalt-2);
+  --color-concrete: var(--concrete);
+  --color-concrete-2: var(--concrete-2);
+  --color-board: var(--board);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-blue: var(--blue);
+  --color-amber: var(--amber);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-archivo);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-display);
+  --font-display: var(--font-archivo);
 }
 
 html {
-  background: var(--bg);
-  color-scheme: dark;
+  background: var(--concrete);
+  color-scheme: light;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--concrete);
+  color: var(--ink);
+  font-family: var(--font-archivo), system-ui, sans-serif;
   overflow-x: hidden;
 }
 
+/* Browser surfaces carry the design too */
 ::selection {
-  background: var(--accent);
-  color: #000;
+  background: var(--yellow);
+  color: var(--asphalt);
+}
+html {
+  scrollbar-color: var(--asphalt) var(--concrete-2);
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+input,
+textarea {
+  caret-color: var(--blue);
+}
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 0.08em;
+}
+
+@layer components {
+/* Type voices: the width axis is the signage system */
+.type-wide {
+  font-family: var(--font-archivo), var(--font-arabic-display), sans-serif;
+  font-stretch: 125%;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+}
+.type-board {
+  font-family: var(--font-archivo), var(--font-arabic-display), sans-serif;
+  font-stretch: 75%;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+.type-plain {
+  font-stretch: 100%;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  inset-inline-start: 1rem;
+  top: 1rem;
+  transform: translateY(-6rem);
+  z-index: 300;
+  background: var(--asphalt);
+  color: var(--yellow);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  border-radius: 4px;
+  transition: transform 0.2s var(--ease-out);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ── Hoarding: yellow panels with seams and bolt heads ── */
+.hoarding {
+  position: relative;
+  background-color: var(--yellow);
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(var(--panel) - 2px),
+      rgba(120, 80, 0, 0.22) calc(var(--panel) - 2px),
+      rgba(255, 255, 255, 0.28) calc(var(--panel) - 1px),
+      transparent var(--panel)
+    ),
+    radial-gradient(circle at calc(var(--panel) - 1px) 14px, rgba(60, 40, 0, 0.45) 2.5px, transparent 3.5px),
+    radial-gradient(circle at calc(var(--panel) - 1px) calc(100% - 14px), rgba(60, 40, 0, 0.45) 2.5px, transparent 3.5px);
+  background-size: auto, var(--panel) 100%, var(--panel) 100%;
+  background-repeat: repeat, repeat-x, repeat-x;
+}
+[dir="rtl"] .hoarding {
+  background-position: right top;
+}
+
+/* Barrier-tape edge: the stripes along the bottom of the hoarding */
+
+.tape-edge {
+  background: repeating-linear-gradient(-45deg, var(--asphalt) 0 12px, var(--yellow) 12px 24px);
+}
+
+/* ── Bolted boards ── */
+.board {
+  position: relative;
+  background: var(--board);
+  color: var(--ink);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 0 rgba(23, 24, 26, 0.08),
+    0 18px 30px -18px rgba(23, 24, 26, 0.55);
+}
+.board-frame {
+  outline: 3px solid var(--asphalt);
+  outline-offset: -3px;
+}
+.bolt {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #6d6f74;
+}
+
+/* Ruled table rows on a board */
+.board-rows > * {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+}
+.board-rows > *:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.board-rows dt {
+  color: var(--ink-2);
+}
+
+/* ── Plaque buttons ── */
+.plaque {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.4rem 0.8rem 1.6rem;
+  border-radius: 4px;
+  background: var(--asphalt);
+  color: var(--yellow);
+  font-weight: 750;
+  font-stretch: 100%;
+  box-shadow: 0 10px 18px -10px rgba(23, 24, 26, 0.7);
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    background-color 0.2s;
+}
+.plaque::before,
+.plaque::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 999px;
+  background: #6d6f74;
+}
+.plaque::before {
+  inset-inline-start: 0.55rem;
+}
+.plaque::after {
+  inset-inline-end: 0.55rem;
+}
+.plaque:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 22px -12px rgba(23, 24, 26, 0.7);
+}
+.plaque:active {
+  transition-duration: 90ms;
+  transform: translateY(1px);
+  box-shadow: 0 4px 8px -6px rgba(23, 24, 26, 0.7);
+}
+.plaque-light {
+  background: var(--board);
+  color: var(--asphalt);
+  box-shadow:
+    inset 0 0 0 2px var(--asphalt),
+    0 10px 18px -12px rgba(23, 24, 26, 0.5);
+}
+.plaque-light:hover {
+  background: #fff;
+}
+.plaque-yellow {
+  background: var(--yellow);
+  color: var(--asphalt);
+}
+.plaque-yellow::before,
+.plaque-yellow::after {
+  background: rgba(60, 40, 0, 0.5);
+}
+.plaque-whatsapp {
+  background: #0b6b3a;
+  color: #fff;
+}
+
+/* Amber site beacon for "live" */
+.beacon {
+  position: relative;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--amber);
+  box-shadow: 0 0 0 2px rgba(255, 122, 0, 0.25);
+}
+.beacon:not(.still)::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  border: 2px solid var(--amber);
+  opacity: 0;
+  animation: beacon 1.8s var(--ease-out) infinite;
+}
+@keyframes beacon {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ── Blueprint paper ── */
+.blueprint {
+  background-color: var(--board);
+  background-image:
+    linear-gradient(var(--blue-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blue-soft) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.hatch {
+  background-image: repeating-linear-gradient(45deg, rgba(31, 79, 191, 0.35) 0 1.5px, transparent 1.5px 9px);
+}
+
+/* ── Barrier tape marquee ── */
+@keyframes tape {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.tape-run {
+  animation: tape 46s linear infinite;
+}
+.tape-run.reverse {
+  animation-direction: reverse;
+}
+.tape:hover .tape-run,
+.tapes[data-paused] .tape-run {
+  animation-play-state: paused;
+}
+
+/* ── Tri-vision billboard: slats are triangular prisms ── */
+.trivision {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  perspective: 1600px;
+  background: var(--asphalt);
+  overflow: hidden;
+}
+.tv-slat {
+  --z: calc(100cqw / var(--n) * 0.2887);
+  position: relative;
+  flex: 1 1 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--z) * -1)) rotateY(calc(var(--step) * -120deg));
+  transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1);
+  transition-delay: calc(var(--i) * 55ms);
+}
+.tv-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background-color: #222;
+  background-repeat: no-repeat;
+  background-size: calc(var(--n) * 100%) 100%;
+  background-position: calc(var(--i) * 100% / (var(--n) - 1)) 0;
+  transform: rotateY(calc(var(--f) * 120deg)) translateZ(var(--z));
+  transition: box-shadow 0.3s;
+}
+.trivision[data-turning] .tv-face {
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.35);
+}
+}
+
+/* ── Motion: visible by default, revealed only when JS and motion are allowed ── */
+html.motion-ok [data-reveal]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+html.motion-ok [data-reveal] {
+  transition:
+    opacity 0.55s var(--ease-out),
+    transform 0.65s var(--ease-out),
+    clip-path 0.7s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+/* Boards hang from their top bolts and settle */
+html.motion-ok [data-reveal="board"]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(-16px) rotate(-1.6deg);
+}
+html.motion-ok [data-reveal="board"] {
+  transform-origin: 50% 0;
+  transition:
+    opacity 0.45s var(--ease-out),
+    transform 0.7s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+/* Headings are uncovered like a panel sliding off; the insets are padded so
+   ascenders and descenders on tight leading are never cut */
+html.motion-ok [data-reveal="wipe"]:not([data-in]) {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-0.3em 100% -0.3em -0.2em);
+}
+html.motion-ok[dir="rtl"] [data-reveal="wipe"]:not([data-in]) {
+  clip-path: inset(-0.3em -0.2em -0.3em 100%);
+}
+html.motion-ok [data-reveal="wipe"][data-in] {
+  clip-path: inset(-0.3em -0.2em -0.3em -0.2em);
+}
+/* Drawing lines extend */
+html.motion-ok [data-reveal="draw-y"]:not([data-in]) {
+  opacity: 1;
+  transform: scaleY(0);
+}
+html.motion-ok [data-reveal="draw-x"]:not([data-in]) {
+  opacity: 1;
+  transform: scaleX(0);
+}
+html.motion-ok [data-reveal="draw-y"] {
+  transform-origin: 50% 0;
+  transition: transform 1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.motion-ok [data-reveal="draw-x"] {
+  transform-origin: 0 50%;
+  transition: transform 0.8s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.motion-ok[dir="rtl"] [data-reveal="draw-x"] {
+  transform-origin: 100% 50%;
+}
+
+/* First screen: a CSS-only entrance that never waits on an observer callback */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes board-in {
+  from { opacity: 0; transform: translateY(-16px) rotate(-1.6deg); }
+}
+@keyframes wipe-in {
+  from { clip-path: inset(-0.3em 100% -0.3em -0.2em); }
+  to { clip-path: inset(-0.3em -0.2em -0.3em -0.2em); }
+}
+@keyframes wipe-in-rtl {
+  from { clip-path: inset(-0.3em -0.2em -0.3em 100%); }
+  to { clip-path: inset(-0.3em -0.2em -0.3em -0.2em); }
+}
+html.motion-ok .first-screen [data-reveal],
+html.motion-ok .first-screen [data-reveal]:not([data-in]) {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+  transition: none;
+  animation: rise-in 0.6s var(--ease-out) backwards;
+  animation-delay: var(--d, 0ms);
+}
+html.motion-ok .first-screen [data-reveal="board"] {
+  transform-origin: 50% 0;
+  animation-name: board-in;
+  animation-duration: 0.7s;
+}
+html.motion-ok .first-screen [data-reveal="wipe"] {
+  animation-name: wipe-in;
+  animation-duration: 0.7s;
+}
+html.motion-ok[dir="rtl"] .first-screen [data-reveal="wipe"] {
+  animation-name: wipe-in-rtl;
+}
+
+/* Page entrance for pages without their own first-screen entrance */
+@keyframes page-in {
+  from { opacity: 0.4; transform: translateY(10px); }
+}
+.page-in {
+  animation: page-in 0.45s var(--ease-out) backwards;
+}
+.page-in:has(.first-screen) {
+  animation: none;
 }
 
 /* Lenis smooth scroll */
@@ -54,97 +447,26 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Hide native cursor only when the custom cursor is active */
-html.has-custom-cursor,
-html.has-custom-cursor * {
-  cursor: none !important;
-}
-
-/* Subtle grid background */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-}
-
-/* Film grain / noise overlay */
-.noise::after {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 8s steps(10) infinite;
-}
-
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-5%, 4%); }
-  40% { transform: translate(4%, -6%); }
-  60% { transform: translate(-3%, 7%); }
-  80% { transform: translate(6%, -2%); }
-}
-
-.text-gradient {
-  background: linear-gradient(100deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Infinite marquee */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-}
-.animate-marquee-reverse {
-  animation: marquee 40s linear infinite reverse;
-}
-
-/* Rotating conic border used on the photo card */
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-@keyframes spin-angle {
-  to { --angle: 360deg; }
-}
-.conic-border {
-  background: conic-gradient(from var(--angle), transparent 0 60%, var(--accent) 75%, var(--accent-2) 90%, transparent);
-  animation: spin-angle 5s linear infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-.caret {
-  animation: blink 1s step-end infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
   }
 }
 
 /* ── Arabic ─────────────────────────────────────────────
-   Latin words keep Geist / Space Grotesk; Arabic letters fall back to
-   IBM Plex Sans Arabic (text) and Cairo (headings). */
+   Latin words keep Archivo; Arabic letters fall back to
+   Noto Sans Arabic (text) and Noto Kufi Arabic (headings and boards). */
 html[lang="ar"] body {
-  font-family: var(--font-geist-sans), var(--font-arabic), system-ui, sans-serif;
+  font-family: var(--font-archivo), var(--font-arabic), system-ui, sans-serif;
 }
-html[lang="ar"] .font-display {
-  font-family: var(--font-display), var(--font-arabic-display), sans-serif;
+html[lang="ar"] .type-wide,
+html[lang="ar"] .type-board {
+  letter-spacing: 0;
 }
 html[lang="ar"] .font-mono {
   font-family: var(--font-geist-mono), var(--font-arabic), monospace;
@@ -155,6 +477,7 @@ html[lang="ar"] [class*="tracking-"] {
 }
 /* Arabic script is taller than Latin, so tight headings need more room. */
 html[lang="ar"] h1,
-html[lang="ar"] h2 {
-  line-height: 1.25;
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  line-height: 1.35;
 }

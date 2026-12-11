@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { projects } from "@/data/site";
 import { localePath, type Lang } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionary";
@@ -10,8 +9,11 @@ import { getContent, getLocalizedProject } from "@/i18n/content";
 import ProjectCover from "@/components/ProjectCover";
 import TechStack from "@/components/TechStack";
 import Gallery from "@/components/Gallery";
+import { captionFor } from "@/lib/captions";
 import BrandLogo from "@/components/BrandLogo";
-import { Reveal, SplitText } from "@/components/ui";
+import TriVision from "@/components/TriVision";
+import { Reveal } from "@/components/ui";
+import { Arrow, Bolts } from "@/components/world";
 
 export function projectParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -38,12 +40,12 @@ function GithubIcon({ className }: { className?: string }) {
 /** Placeholder shown for a split second during client navigation while the project streams in. */
 function ProjectSkeleton() {
   return (
-    <div className="mx-auto max-w-6xl animate-pulse px-6 pt-32 pb-24" aria-hidden>
-      <div className="mb-10 h-4 w-28 rounded bg-white/5" />
-      <div className="mb-4 h-5 w-48 rounded-full bg-white/5" />
-      <div className="h-16 w-3/4 rounded-xl bg-white/5 sm:h-24" />
-      <div className="mt-6 h-5 w-1/2 rounded bg-white/5" />
-      <div className="mt-14 aspect-[16/9] rounded-3xl bg-white/5" />
+    <div className="hoarding min-h-[70vh] pt-16" aria-hidden>
+      <div className="mx-auto max-w-7xl animate-pulse px-5 pt-16 sm:px-8">
+        <div className="mb-8 h-10 w-36 rounded-[3px] bg-asphalt/15" />
+        <div className="h-16 w-3/4 rounded-[3px] bg-asphalt/15 sm:h-24" />
+        <div className="mt-6 h-5 w-1/2 rounded-[3px] bg-asphalt/15" />
+      </div>
     </div>
   );
 }
@@ -56,6 +58,10 @@ export default function ProjectView({ lang, slug }: { lang: Lang; slug: Promise<
     </Suspense>
   );
 }
+
+const domainOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+/** Unwritten placeholder text never reaches a visitor. */
+const isWritten = (text: string) => text.trim() !== "" && !/^todo\b/i.test(text.trim());
 
 async function ProjectDetails({ lang, slug: slugPromise }: { lang: Lang; slug: Promise<string> }) {
   const slug = await slugPromise;
@@ -71,68 +77,103 @@ async function ProjectDetails({ lang, slug: slugPromise }: { lang: Lang; slug: P
     { label: t.project.overview, text: project.overview },
     { label: t.project.challenge, text: project.challenge },
     { label: t.project.solution, text: project.solution },
-  ];
+  ].filter((s) => isWritten(s.text));
+
+  const shots = project.images.map((src) => ({ src, title: captionFor(src, lang) }));
 
   return (
-    <article className="relative pt-32 pb-24">
-      <div className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[600px] opacity-50" />
-      <div
-        className="pointer-events-none absolute left-1/2 top-0 h-[400px] w-[700px] -translate-x-1/2 rounded-full blur-[120px]"
-        style={{ background: `${project.colors[0]}22` }}
-      />
-
-      <div className="relative mx-auto max-w-6xl px-6">
-        <Link href={localePath(lang, "/#projects")} className="group mb-10 inline-flex items-center gap-2 font-mono text-sm text-muted transition hover:text-accent">
-          <ArrowLeft className="h-4 w-4 transition group-hover:-translate-x-1 rtl:-scale-x-100 rtl:group-hover:translate-x-1" /> {t.project.allProjects}
-        </Link>
-
-        {project.logo && (
-          <Reveal className="mb-6">
-            <BrandLogo src={project.logo} alt={t.project.logo(project.client ?? project.title)} bg={project.logoBg} className="h-20 w-20 rounded-3xl p-3" size={80} priority />
-          </Reveal>
-        )}
-        <Reveal className="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs text-muted">
-          <span className="rounded-full border border-line px-3 py-1 text-accent">{t.categories[project.category]}</span>
-          <span>{project.year}</span>
-          {project.client && <span>· {project.client}</span>}
-        </Reveal>
-
-        <h1 className="max-w-4xl font-display text-5xl font-bold leading-[1] tracking-tight sm:text-7xl">
-          <SplitText text={project.title} animateOnMount />
-        </h1>
-        <Reveal delay={0.3}>
-          <p className="mt-6 max-w-2xl text-lg text-muted">{project.summary}</p>
-        </Reveal>
-
-        <Reveal delay={0.4} className="mt-8 flex flex-wrap gap-3">
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 px-5 py-3 text-sm font-medium text-black">
-              {t.project.liveSite} <ExternalLink className="h-4 w-4" />
-            </a>
-          )}
-          {project.repoUrl && (
-            <a href={project.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-line px-5 py-3 text-sm transition hover:border-accent hover:text-accent">
-              <GithubIcon className="h-4 w-4" /> {t.project.sourceCode}
-            </a>
-          )}
-        </Reveal>
-
-        <Reveal delay={0.5} className="group relative mt-14 aspect-[16/9] overflow-hidden rounded-3xl border border-line">
-          <ProjectCover project={project} priority sizes="(max-width: 1200px) 100vw, 1152px" />
-        </Reveal>
-
-        <div className="mt-20 grid gap-16 md:grid-cols-[1fr_2fr]">
-          <aside className="space-y-8 md:sticky md:top-28 md:self-start">
-            <Reveal>
-              <p className="mb-2 font-mono text-xs uppercase tracking-widest text-accent">{t.project.myRole}</p>
-              <p>{project.role}</p>
+    <article>
+      <header className="first-screen hoarding pt-16">
+        <div className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-12 lg:pb-20">
+          <div className="lg:col-span-7">
+            <Link href={localePath(lang, "/#projects")} className="plaque plaque-light mb-10 min-h-10 py-2 text-sm">
+              <Arrow back />
+              {t.project.allProjects}
+            </Link>
+            {project.logo && (
+              <Reveal className="mb-6">
+                <BrandLogo src={project.logo} alt={t.project.logo(project.client ?? project.title)} bg={project.logoBg} className="h-20 w-20 p-2.5" size={80} priority />
+              </Reveal>
+            )}
+            <Reveal as="h1" kind="wipe" className="type-wide text-balance text-[clamp(2.4rem,6vw,5.4rem)] leading-[0.95] text-asphalt">
+              {project.title}
             </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">{t.project.keyFeatures}</p>
-              <ul className="space-y-2">
+            <Reveal delay={0.15}>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-asphalt sm:text-xl">{project.summary}</p>
+            </Reveal>
+            <Reveal delay={0.25} className="mt-8 flex flex-wrap gap-3">
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noreferrer" className="plaque text-base">
+                  {t.project.liveSite}
+                  <Arrow />
+                </a>
+              )}
+              {project.repoUrl && (
+                <a href={project.repoUrl} target="_blank" rel="noreferrer" className="plaque plaque-light text-base">
+                  <GithubIcon className="h-4 w-4" /> {t.project.sourceCode}
+                </a>
+              )}
+            </Reveal>
+          </div>
+
+          <Reveal kind="board" delay={0.2} className="board board-frame self-end p-6 sm:p-7 lg:col-span-5">
+            <Bolts inset={9} />
+            <dl className="board-rows text-[15px]">
+              {project.client && (
+                <div>
+                  <dt>{t.project.client}</dt>
+                  <dd className="font-semibold">{project.client}</dd>
+                </div>
+              )}
+              <div>
+                <dt>{t.project.type}</dt>
+                <dd className="font-semibold">{t.categories[project.category]}</dd>
+              </div>
+              <div>
+                <dt>{t.project.year}</dt>
+                <dd className="font-mono font-semibold">{project.year}</dd>
+              </div>
+              <div>
+                <dt>{t.project.myRole}</dt>
+                <dd className="font-semibold">{project.role}</dd>
+              </div>
+              {project.liveUrl && (
+                <div>
+                  <dt>{t.project.handover}</dt>
+                  <dd>
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer" dir="ltr" className="font-mono font-semibold text-blue underline">
+                      {domainOf(project.liveUrl)}
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </Reveal>
+        </div>
+        <div className="tape-edge h-3.5" aria-hidden />
+      </header>
+
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <Reveal className="mx-auto -mt-px max-w-5xl pt-14">
+          {shots.length >= 2 ? (
+            <TriVision items={shots} label={t.project.screens(project.title)} framed />
+          ) : (
+            <div className="rounded-[6px] bg-asphalt p-2.5 sm:p-3">
+              <div className="group relative aspect-[16/10] overflow-hidden rounded-[2px]">
+                <ProjectCover project={project} priority sizes="(max-width: 1100px) 100vw, 1024px" />
+              </div>
+            </div>
+          )}
+        </Reveal>
+
+        <div className="mt-24 grid grid-cols-1 gap-14 lg:grid-cols-12">
+          <aside className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+            <Reveal kind="board" className="board p-6">
+              <h2 className="type-board mb-4 text-2xl">{t.project.keyFeatures}</h2>
+              <ul className="space-y-2.5">
                 {project.features.map((f) => (
-                  <li key={f} className="flex gap-2 text-sm text-muted">
-                    <span className="text-accent">▹</span>
+                  <li key={f} className="flex gap-3 text-[15px] leading-snug">
+                    <span aria-hidden className="mt-1.5 h-2 w-2 shrink-0 rotate-45 bg-yellow ring-1 ring-asphalt" />
                     {f}
                   </li>
                 ))}
@@ -140,13 +181,11 @@ async function ProjectDetails({ lang, slug: slugPromise }: { lang: Lang; slug: P
             </Reveal>
           </aside>
 
-          <div className="space-y-14">
-            {sections.map((s, i) => (
-              <Reveal key={s.label}>
-                <p className="mb-3 font-mono text-sm text-accent">
-                  0{i + 1}. {s.label}
-                </p>
-                <p className="text-xl leading-relaxed text-fg/85">{s.text}</p>
+          <div className="space-y-14 lg:col-span-8">
+            {sections.map((s) => (
+              <Reveal as="section" key={s.label}>
+                <h2 className="type-board mb-3 text-3xl sm:text-4xl">{s.label}</h2>
+                <p className="max-w-[68ch] text-lg leading-relaxed text-ink">{s.text}</p>
               </Reveal>
             ))}
           </div>
@@ -156,39 +195,37 @@ async function ProjectDetails({ lang, slug: slugPromise }: { lang: Lang; slug: P
           {project.stack.length > 0 && <TechStack lang={lang} stack={project.stack} />}
           {project.usedBy && (
             <section aria-labelledby="used-by">
-              <Reveal className="mb-6">
-                <p className="mb-2 font-mono text-sm text-accent">{t.project.usedByLabel}</p>
-                <h2 id="used-by" className="font-display text-3xl font-bold sm:text-4xl">
-                  {t.project.usedBy}
-                </h2>
-              </Reveal>
-              <div className="flex flex-wrap gap-4">
+              <h2 id="used-by" className="type-board mb-6 text-4xl sm:text-5xl">
+                {t.project.usedBy}
+              </h2>
+              <ul className="flex flex-wrap gap-4">
                 {project.usedBy.map((b, i) => (
-                  <Reveal key={b.name} delay={i * 0.08} className="flex items-center gap-4 rounded-2xl border border-line bg-bg-elev/70 py-3 ps-3 pe-6">
-                    <BrandLogo src={b.logo} alt={t.project.logo(b.name)} bg={b.logoBg} className="h-16 w-16 rounded-xl p-1.5" />
-                    <span className="font-display text-lg font-semibold">{b.name}</span>
+                  <Reveal as="li" kind="board" key={b.name} delay={i * 0.08} className="board flex items-center gap-4 py-3 pe-6 ps-3">
+                    <BrandLogo src={b.logo} alt={t.project.logo(b.name)} bg={b.logoBg} className="h-14 w-14 p-1.5" />
+                    <span className="type-board text-xl">{b.name}</span>
                   </Reveal>
                 ))}
-              </div>
+              </ul>
             </section>
           )}
           <Gallery title={project.title} images={project.images.slice(1)} mobileImages={project.mobileImages} />
         </div>
-
-        <Link
-          href={localePath(lang, `/projects/${next.slug}`)}
-          data-cursor={t.project.cursorNext}
-          className="group mt-28 flex items-center justify-between gap-6 rounded-3xl border border-line bg-bg-elev/60 p-8 transition hover:border-accent/50 sm:p-12"
-        >
-          <div>
-            <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">{t.project.nextProject}</p>
-            <p className="font-display text-3xl font-bold transition group-hover:text-accent sm:text-5xl">{next.title}</p>
-          </div>
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-line transition group-hover:border-accent group-hover:bg-accent group-hover:text-black">
-            <ArrowRight className="h-5 w-5 transition group-hover:-rotate-45 rtl:-scale-x-100 rtl:group-hover:rotate-45" />
-          </span>
-        </Link>
       </div>
+
+      <Link href={localePath(lang, `/projects/${next.slug}`)} className="group mt-28 block bg-asphalt text-board">
+        <div className="tape-edge h-2.5" aria-hidden />
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-14 sm:px-8 sm:py-20">
+          <div className="min-w-0">
+            <p className="mb-2 text-sm font-semibold text-board/70">{t.project.nextProject}</p>
+            <p className="type-wide truncate text-4xl text-yellow transition-transform duration-500 group-hover:translate-x-2 rtl:group-hover:-translate-x-2 sm:text-6xl">
+              {next.title}
+            </p>
+          </div>
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[3px] bg-yellow text-asphalt transition group-hover:bg-board">
+            <Arrow className="h-6 w-6" />
+          </span>
+        </div>
+      </Link>
     </article>
   );
 }

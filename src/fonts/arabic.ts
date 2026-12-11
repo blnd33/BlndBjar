@@ -1,6 +1,7 @@
-import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Noto_Kufi_Arabic, Noto_Sans_Arabic } from "next/font/google";
 
-const body = IBM_Plex_Sans_Arabic({ variable: "--font-arabic", subsets: ["arabic"], weight: ["400", "500", "600", "700"] });
-const display = Cairo({ variable: "--font-arabic-display", subsets: ["arabic"], weight: ["600", "700", "800"] });
+/** Kufi for headings and boards (it reads like signage), Noto Sans Arabic for running text. */
+const display = Noto_Kufi_Arabic({ variable: "--font-arabic-display", subsets: ["arabic"] });
+const body = Noto_Sans_Arabic({ variable: "--font-arabic", subsets: ["arabic"] });
 
 export const arabicFonts = `${body.variable} ${display.variable}`;

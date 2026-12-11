@@ -128,13 +128,13 @@ export function getTech(name: string): TechInfo {
   return catalog[key(name)] ?? { category: "Other" };
 }
 
-/** Brand color, lightened if it's too dark to see on the dark background. */
+/** Brand color, swapped for asphalt when it is too light to see on a white board. */
 export function techColor(icon?: SimpleIcon) {
-  if (!icon) return "var(--accent)";
+  if (!icon) return "var(--blue)";
   const hex = icon.hex;
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance < 0.18 ? "#e6edf3" : `#${hex}`;
+  return luminance > 0.62 ? "#17181a" : `#${hex}`;
 }
 
 export function groupStack(stack: string[]) {

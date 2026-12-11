@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-07T23:05:27.888Z",
+        "reason": "agent decision: the only grid in globals.css is .blueprint, the architectural drawing paper of the chosen world"
+      }
+    ]
+  }
+}

@@ -1,16 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-/** Page transition: each route fades and slides in. */
+/** Page entrance: a short CSS uncover, so a page never waits on JavaScript to be visible. */
 export default function PageTransition({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className="page-in">{children}</div>;
 }

@@ -1,0 +1,795 @@
+consistency  http://localhost:3000/
+
+1440x900  11 screens  114 FAIL  22 WARN
+  FAIL spill           main#main > div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(2)  "TypeScript JavaScript React Next.js Node"
+       runs 43px past the bottom edge of the panel it sits on (main#main > div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(1))  [1440-10-spill.jpg]
+       fix: keep the box inside the panel it starts on: shrink it, or grow the panel to hold it
+  FAIL spill           div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(2) > div.tape-edge.absolute:nth-of-type(1)
+       runs 43px past the bottom edge of the panel it sits on (div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(1) > div.tape-edge.absolute:nth-of-type(1))  [1440-11-spill.jpg]
+       fix: keep the box inside the panel it starts on: shrink it, or grow the panel to hold it
+  FAIL marquee         div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(1) > div.tape-run.flex  "MongoDB Prisma Docker Git REST GraphQL F"
+       a running line of text, cut mid-word at both edges of the screen in every still  [1440-12-marquee.jpg]
+       fix: drop the running line, or set it as full words that fit the screen
+  FAIL marquee         div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(2) > div.tape-run.flex  "TypeScript JavaScript React Next.js Node"
+       a running line of text, cut mid-word at the edge of the screen in every still  [1440-13-marquee.jpg]
+       fix: drop the running line, or set it as full words that fit the screen
+  FAIL scroll-reveal   h2#projects-title  "Sites we've handed over."
+       10 parts of this section animate in when scrolled into view (fades in from 0.0, drops 22px, turns 2.2°): h2#projects-title, div, div.h-full, div.h-full, div.h-full, ...  [1440-14-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   h2#agency-title  "Coda Tech is the builder."
+       10 parts of this section animate in when scrolled into view (fades in from 0.0, rises 28px): h2#agency-title, div:nth-of-type(1), div.mt-10.flex, h3.type-board.mb-4, li.group.grid:nth-of-type(1), ...  [1440-36-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   h2#about-title  "One builder, from foundation to facade."
+       6 parts of this section animate in when scrolled into view (fades in from 0.0, drops 22px, turns 2.2°): h2#about-title, div:nth-of-type(1), div:nth-of-type(2), div:nth-of-type(3), div.board.mt-8, ...  [1440-43-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   h2#journey-title  "The schedule so far."
+       8 parts of this section animate in when scrolled into view (fades in from 0.0, rises 28px): h2#journey-title, li.relative.grid:nth-of-type(1), li.relative.grid:nth-of-type(2), li.relative.grid:nth-of-type(3), li.relative.grid:nth-of-type(4), ...  [1440-58-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   h2#contact-title  "Start a project."
+       5 parts of this section animate in when scrolled into view (fades in from 0.0, drops 22px, turns 2.2°): h2#contact-title, div:nth-of-type(1), div.mt-8, div.mt-10.space-y-6, div:nth-of-type(2)  [1440-70-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > div.mb-10.grid > div  "Real systems for real businesses across "
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-15-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(1) > div.h-full  "Live Lattafa Perfume Business System A c"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-24-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(2) > div.h-full  "Live Harekar Group A multilingual corpor"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-25-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(3) > div.h-full  "Live Padel House Website, court booking,"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-28-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(4) > div.h-full  "Live Verda Padel A bold, modern website "
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-29-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(5) > div.h-full  "Live Z Padel Court booking for Z Padel i"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-30-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(6) > div.h-full  "Live Dlovan Curtains An elegant showroom"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-31-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(7) > div.h-full  "Live Dubai Skin An online store for Duba"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-32-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(8) > div.h-full  "Live Jango Furniture An online furniture"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-33-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#agency > div.mx-auto.grid > div:nth-of-type(1) > div:nth-of-type(1)  "Coda Tech is a digital agency that helps"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-44-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#agency > div.mx-auto.grid > div:nth-of-type(1) > div.mt-10.flex  "Visit Coda Tech"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-45-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#agency > div.mx-auto.grid > div:nth-of-type(2) > h3.type-board.mb-4  "Scope of work"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-37-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(1)  "Web Development Fast, SEO-friendly websi"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-38-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(2)  "Web Applications Dashboards, SaaS platfo"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-39-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(3)  "UI / UX Design Clean, conversion-focused"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-46-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(4)  "Mobile Apps Cross-platform apps that sha"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-47-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(5)  "APIs & Integrations REST/GraphQL APIs, p"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-48-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(6)  "Maintenance & Hosting Deployment, monito"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-49-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#about > figure.board.blueprint  "+3 Roof plant Tools & DevOps Git Docker "
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-51-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#about > div > div.mt-8.space-y-5 > div:nth-of-type(1)  "I'm a full stack developer who loves tur"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-52-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#about > div > div.mt-8.space-y-5 > div:nth-of-type(2)  "I graduated from Nawroz University in 20"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-53-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#about > div > div.mt-8.space-y-5 > div:nth-of-type(3)  "I currently serve as an IT Specialist at"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-54-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#about > div > div.board.mt-8  "Education Nawroz University Bachelor's d"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-55-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > span.absolute.bottom-0
+       starts "transform" (1.6 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-66-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(1)  "2021 Started Computer Science Nawroz Uni"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-59-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(2)  "2022 First freelance projects Freelance "
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-60-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(3)  "2024 Founded Coda Tech Coda Tech Started"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-61-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(4)  "2025 Graduated Nawroz University Finishe"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-62-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(5)  "2025 – 2026 IT & Lab Assistant RAND Inst"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-67-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(6)  "2026 – Now IT Specialist KRG · Departmen"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-68-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(7)  "Now Founder & Full Stack Developer Coda "
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-69-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#contact > div.mx-auto.grid > div:nth-of-type(1) > div:nth-of-type(1)  "Tell me what your business needs: a webs"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-71-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#contact > div.mx-auto.grid > div:nth-of-type(1) > div.mt-8  "Message on WhatsApp"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-72-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#contact > div.mx-auto.grid > div:nth-of-type(2)  "Project request Your name Your email Wha"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-73-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#contact > div.mx-auto.grid > div:nth-of-type(1) > div.mt-10.space-y-6  "Email blnd.bjar121@gmail.com Phone +964 "
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [1440-74-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL loop-pause      a.board.group > div.relative.overflow-hidden > span.absolute.start-3 > span.inline-flex.items-center  "Live"
+       still moving 8 s after it came on screen (64x64px of the screen changes), with no pause button
+       fix: add a pause button to the visual, or stop the loop on its finished picture within 5 s
+  FAIL loop-pause      div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(1) > div.tape-run.flex  "MongoDB Prisma Docker Git REST GraphQL F"
+       still moving 6 s after it came on screen (19.6% of it changed in 2.6 s), with no pause button
+       fix: add a pause button to the visual, or stop the loop on its finished picture within 5 s
+  FAIL loop-pause      div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(2) > div.tape-run.flex  "TypeScript JavaScript React Next.js Node"
+       still moving 6 s after it came on screen (22.7% of it changed in 2.6 s), with no pause button
+       fix: add a pause button to the visual, or stop the loop on its finished picture within 5 s
+  FAIL no-visual       section#agency  "Coda Tech is the builder."
+       no picture, effect or mock in this section; a feature section needs a visual  [1440-50-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual       section#journey  "The schedule so far."
+       no picture, effect or mock in this section; a feature section needs a visual  [1440-63-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL button-styles   (one screen)
+       4 button styles on one screen: soft, fill #ffc21a ("Start a project"); soft, fill #17181a ("Start a project"); soft, fill #f7f6f2 ("See the work"); soft, outline #ffffff ("عربي"); the odd ones out: "See the work", "عربي"  [1440-01-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL button-styles   (the page)
+       5 button styles on the page: soft, outline #ffffff x1 ("عربي"); soft, fill #ffc21a x2 ("Start a project"); soft, fill #17181a x2 ("Start a project"); soft, fill #f7f6f2 x2 ("See the work"); soft, fill #0b6b3a x1 ("Message on WhatsApp")  [1440-02-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL copy-headings   h2#projects-title  "Sites we've handed over."
+       "Sites we've handed over." names no product, part, place or section (8 headings like it; at most one brand line per page) (and 7 more like it: "Scope of work", "One builder, from founda", "The schedule so far.", "Started Computer Science", ...)  [1440-16-copy-headings.jpg]
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  FAIL heading-scale   h2#projects-title  "Sites we've handed over."
+       an h2 at 72px, as large as the h1 (64.8px) or larger (and 2 more like it: "Coda Tech is the builder", "One builder, from founda")  [1440-17-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale   section#agency > div.mx-auto.grid > div:nth-of-type(2) > h3.type-board.mb-4  "Scope of work"
+       the text under this h3 reads larger: its letters are 13.0px tall (x-height, 24px) against the heading's 13.0px (x-height, 24px)  [1440-40-heading-scale.jpg]
+       fix: set the heading larger than the text under it, or that text smaller: the heading reads first
+  FAIL stagger         section#journey > ol.relative  "2021 Started Computer Science Nawroz Uni"
+       7 rows start at 4 different left offsets (+67, +67, +67, +67, +0, +10, +77px)  [1440-64-stagger.jpg]
+       fix: start every row of the list on one left edge
+  FAIL off-grid        div:nth-of-type(3) > ul.flex.flex-wrap > li:nth-of-type(1) > a.inline-flex.min-h-10  "GitHub"
+       left edge at 128px, 16px off the page margin at 112px (29 elements, like p.mb-2.text-sm)  [1440-75-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL tilt            div.bg-asphalt > div.trivision.w-full > div.tv-slat:nth-of-type(1) > div.tv-face:nth-of-type(2)
+       turned in 3D (and 53 more like it: div.tv-face:nth-of-type(3), div.tv-face:nth-of-type(2), div.tv-face:nth-of-type(3), div.tv-face:nth-of-type(2), ...)  [1440-03-tilt.jpg]
+       fix: set it straight
+  FAIL tilt            main#main > div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(1)  "MongoDB Prisma Docker Git REST GraphQL F"
+       rotated 1.6°  [1440-18-tilt.jpg]
+       fix: set it straight
+  FAIL tilt            main#main > div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(2)  "TypeScript JavaScript React Next.js Node"
+       rotated -1.8°  [1440-19-tilt.jpg]
+       fix: set it straight
+  FAIL contrast        div.relative.grid > div.flex.items-start > span > span.block.font-mono  "-1"
+       body text over a effect reads at 3.7:1 at its worst tenth (needs 4.5:1), on a busy ground  [1440-56-contrast.jpg]
+       fix: put the text on a calm part of the picture, or on a solid panel
+  FAIL text-contrast   section#projects > div.mb-10.grid > div > p.max-w-md.text-lg  "Real systems for real businesses across "
+       body text in #484a4f on #e4e1da reads 6.79:1 (needs 7:1)  [1440-20-text-contrast.jpg]
+       fix: body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels
+  FAIL section-gaps    main#main > div.page-in > section.relative.overflow-hidden / section#projects
+       89px between these sections, -65% against the median 251px  [1440-21-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL photo-upscale   div:nth-of-type(1) > div.board.board-frame > span.relative.h-20 > img.object-cover  "img: Blnd Bjar Ismail"
+       image: 96x128 shown at 149x149, blown up 1.55x  [1440-04-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL hover-move      section#journey > ol.relative > li.relative.grid:nth-of-type(1)  "2021 Started Computer Science Nawroz Uni"
+       a linked card or photo shows no change on hover (1216x148): it does not lift, its photograph does not zoom, nothing darkens or draws (the page carries no data-motion: link assets/motion/motion.css after cards.css and put data-motion on <html>); 6 of the page's linked cards and photos do the same: "2021 Started Computer Science ", "2024 Founded Coda Tech Coda Te", "2025 Graduated Nawroz Universi", "2025 – 2026 IT & Lab Assistant"
+       fix: every linked card and linked photo answers the pointer: give the card class="card" (or the tile its media class) so motion.css lifts it 2px and zooms its photo; hover a linked card up 2px (translateY(-2px)) and zoom its photo to 1.02-1.03 inside its frame; no rotate, no 3D tilt, no growing card
+  FAIL effect-kind     (the page)
+       a service page (--type) moves with the scroll: scroll libraries or timelines (ScrollTrigger, Lenis, scroll-timeline, ScrollSmoother): effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)
+       fix: take the scroll-driven motion off: on a place, shop or service page the page scrolls plainly and the parts sit still
+  FAIL phone-number    div.mx-auto.grid > div:nth-of-type(1) > div.mt-10.space-y-6 > div:nth-of-type(2)  "+964 750 730 8005"
+       a phone number in international format: "+964 750 730 8005"; a visitor can dial it and reach a stranger (and 4 more like it: div.mx-auto.grid > div:nth-of-type(1) > div.mt-8 > a.plaque.plaque-whatsapp, div:nth-of-type(1) > div.mt-10.space-y-6 > div:nth-of-type(2) > a.font-mono.text-xl, div:nth-of-type(3) > ul.flex.flex-wrap > li:nth-of-type(4) > a.inline-flex.min-h-10, ...)  [1440-76-phone-number.jpg]
+       fix: drop the number and its tel: link (a "Request a call" form may stand in), unless the brief gives the number
+  FAIL section-tile    main#main > div.page-in > section.relative.overflow-hidden  "MongoDB Prisma Docker Git REST GraphQL F"
+       the section is 220px tall (0.24 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 220px of it and 680px of the next section, its heading "Sites we've handed over." on screen  [1440-80-section-tile.jpg]
+       fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  FAIL section-tile    section#projects  "Sites we've handed over."
+       the section is 2451px tall (2.72 screens at 1440x900), not one screen or two: the screen 2 screens on from its top (scroll 2920px) shows 651px of it and 249px of the next section, its heading "Coda Tech is the builder." on screen
+       fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  FAIL section-tile    section#about  "One builder, from foundation to facade."
+       the section is 983px tall (1.09 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 5325px) shows 83px of it and 818px of the next section, its heading "The schedule so far." on screen
+       fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  FAIL section-tile    section#journey  "The schedule so far."
+       the section is 1468px tall (1.63 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 6308px) shows 568px of it and 332px of the next section, its heading "Start a project." on screen
+       fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  FAIL focus-visible   div.mx-auto.grid:nth-of-type(2) > div:nth-of-type(1) > div.mt-10.flex:nth-of-type(2) > a.plaque.plaque-yellow  "Visit Coda Tech"
+       Tab stop 29, a "Visit Coda Tech": its focus change is faint: 2.48:1 against the ground, 3:1 needed
+       fix: keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus
+  WARN cut-text        div.h-full > a.board.group > div.flex.flex-1 > p.mt-3.line-clamp-2  "Website, court booking, gaming lounge bo"
+       clamped to 2 lines (and 4 more like it: "A bold, modern website f", "Court booking for Z Pade", "An elegant showroom webs", "An online furniture stor")  [1440-34-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN cut-text        div.flex.flex-1 > dl.board-rows.mt-4 > div:nth-of-type(3) > dd.truncate.font-mono  "Bootstrap 5 · JavaScript · Live video"
+       shortened with an ellipsis (and 2 more like it: "Node.js · Express · Java", "Shopify · Liquid · JavaS")  [1440-35-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN copy-headline   section#top > div.mx-auto.grid > div:nth-of-type(1) > h1.type-wide.text-balance  "Websites, apps and POS systems, built fo"
+       the h1 has 9 words (2 to 8 read at a glance)  [1440-05-copy-headline.jpg]
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  WARN copy-buttons    section#projects > div.mt-12.flex > button.plaque.plaque-light  "Show all 23 projects"
+       "Show all 23 projects" does not start with a verb (book, buy, try, start, get, see...)  [1440-41-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN copy-actions    (the page)
+       the main action "Start a project" does not read word for word the same in the closing section
+       fix: few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close
+  WARN heading-scale   li.relative.grid:nth-of-type(1) > div.mt-2.flex > div.min-w-0 > h3.type-board.text-2xl  "Started Computer Science"
+       h3 headings in 2 sizes, 24px ("Scope of work") to 28px (x1.17)  [1440-65-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  WARN right-edge      div.mx-auto.grid > div:nth-of-type(2) > figure > figcaption.flex.items-center  "Now showing Lattafa perfume businesslatt"
+       its right edge stops 15px short of the content's right edge (1328px), which div.bg-asphalt reaches  [1440-06-right-edge.jpg]
+       fix: end it on the content's right edge, like the other blocks of its section
+  WARN busy-ground     div.relative.grid > div.flex.items-start > span > span.type-board.block  "Foundation"
+       text over a busy part of a effect (its luminance varies by 0.16 under the words) (and 1 more like it: "Database")  [1440-57-busy-ground.jpg]
+       fix: move the text to a calm part of the picture, or put it on a panel
+  WARN section-gaps    section#top / main#main > div.page-in > section.relative.overflow-hidden
+       145px between these sections, -45% against the median 265px of gaps at a change of ground  [1440-22-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#contact / footer.relative.bg-asphalt
+       185px between these sections, -30% against the median 265px of gaps at a change of ground  [1440-77-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#top / main#main > div.page-in > section.relative.overflow-hidden
+       uneven space at the edge of a band: 57px outside its edge, 88px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1440-23-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       div.h-full > a.board.group > div.relative.overflow-hidden > img.object-cover.object-top  "image"
+       6 photographs in more than one look: warm and cool photographs mixed (b* -8 to +10); the odd one out is image  [1440-26-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN link-styles     div:nth-of-type(3) > ul.flex.flex-wrap > li:nth-of-type(1) > a.inline-flex.min-h-10  "GitHub"
+       text links in 3 looks: underline, regular (6, like "Nawroz University"); no line, bold (4, like "GitHub"); no line, regular (5, like "GitHub")  [1440-78-link-styles.jpg]
+       fix: give text links one look wherever they sit: one underline, one weight
+  WARN fake-button     section#top > div.mx-auto.grid > div:nth-of-type(1) > div.mb-6.inline-flex  "Taking new projects"
+       "Taking new projects" looks like a button (soft, fill #17181a, the same look as the page's buttons) but is not a link or a button  [1440-07-fake-button.jpg]
+       fix: make it a real link or button, or drop its button look
+  WARN copy-length     section#top > div.mx-auto.grid > div:nth-of-type(1) > h1.type-wide.text-balance  "Websites, apps and POS systems, built fo"
+       a headline of 9 words on 4 lines at 64.8px: a paragraph set in display type  [1440-08-copy-length.jpg]
+       fix: cut the heading to one short line (2 to 12 words) and move the rest into the text under it
+  WARN photo-repeat    div.h-full > a.board.group > div.relative.overflow-hidden > img.object-cover.object-top  "image"
+       the photograph image is shown 6 times on the page: a picture the visitor has already seen  [1440-27-photo-repeat.jpg]
+       fix: show each photograph once: a different picture of what this section names, or none
+  WARN button-contrast section#projects > div.mt-12.flex > button.plaque.plaque-light  "Show all 23 projects"
+       the button "Show all 23 projects" (#f7f6f2) stands only 1.23:1 off the ground around it: it reads as part of the ground, or as switched off  [1440-42-button-contrast.jpg]
+       fix: give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink
+  WARN split-align     section#top > div.mx-auto.grid  "Taking new projects Websites, apps and P"
+       the picture beside "Taking new projects Websites, " sits centred on a text column 328px taller: its top and bottom line up with nothing  [1440-09-split-align.jpg]
+       fix: set the picture's top on the heading's top (align-items: start), or let it run the column's full height
+  WARN moment-none     (the page)
+       a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)
+       fix: deal one (moments.mjs pick --page service --photo) and mount it in its own section
+  WARN section-tile    section#agency  "Coda Tech is the builder."
+       the section is 854px tall (0.95 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 854px of it and only 46px of the next section's ground ("One builder, from foundation t"), none of its content
+       fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  WARN share-meta      head
+       the head lacks og:image: a shared link shows no picture or title of its own
+       fix: copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)
+  WARN form-fields     section#contact > div.mx-auto.grid:nth-of-type(2) > div:nth-of-type(2) > form.board.board-frame
+       the form has no status line (role="status"): sending, sent and errors are never read out  [1440-79-form-fields.jpg]
+       fix: give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)
+  FAIL hidden-content  section#top > div.mx-auto.grid > div:nth-of-type(1) > div.mb-6.inline-flex  "Taking new projects"
+       with no IntersectionObserver callback (a script that never gets that far) 16 lines stay hidden on the first screen, 4 s after load (opacity 0): "I'm Blnd, founder an", "Start a project", "See the work": the page shows it only when a script reveals it  [1440-io-01-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  FAIL hidden-content  section#projects > div.mb-10.grid > div > p.max-w-md.text-lg  "Real systems for real businesses across "
+       with no IntersectionObserver callback (a script that never gets that far) 7 lines stay hidden on screen 2, 4 s after load (opacity 0): "Live", "Lattafa Perfume Busi", "A complete perfume b": the page shows it only when a script reveals it  [1440-io-02-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  FAIL hidden-content  div.flex.flex-1 > dl.board-rows.mt-4 > div:nth-of-type(1) > dt  "Client"
+       with no IntersectionObserver callback (a script that never gets that far) 37 lines stay hidden on screen 3, 4 s after load (opacity 0): "Lattafa perfume busi", "Type", "POS & Retail · 2026": the page shows it only when a script reveals it  [1440-io-03-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  FAIL hidden-content  a.board.group > div.flex.flex-1 > div.flex.items-center > h3.type-board.text-2xl  "Dlovan Curtains"
+       with no IntersectionObserver callback (a script that never gets that far) 14 lines stay hidden on screen 4, 4 s after load (opacity 0): "An elegant showroom ", "Dlovan Curtain", "Node.js · Express · ": the page shows it only when a script reveals it  [1440-io-04-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  FAIL hidden-content  div.mx-auto.grid > div:nth-of-type(1) > div:nth-of-type(1) > p.mt-8.max-w-md  "Coda Tech is a digital agency that helps"
+       with no IntersectionObserver callback (a script that never gets that far) 15 lines stay hidden on screen 5, 4 s after load (opacity 0): "Visit Coda Tech", "Scope of work", "Web Development": the page shows it only when a script reveals it  [1440-io-05-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  FAIL hidden-content  div > div.mt-8.space-y-5 > div:nth-of-type(1) > p.text-lg.leading-relaxed  "I'm a full stack developer who loves tur"
+       with no IntersectionObserver callback (a script that never gets that far) 40 lines stay hidden on screen 6, 4 s after load (opacity 0): "I graduated from Naw", "I currently serve as", "Education": the page shows it only when a script reveals it  [1440-io-06-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  FAIL hidden-content  section#journey > ol.relative > li.relative.grid:nth-of-type(1) > span.font-mono.text-base  "2021"
+       with no IntersectionObserver callback (a script that never gets that far) 16 lines stay hidden on screen 7, 4 s after load (opacity 0): "Started Computer Sci", "Nawroz University", "Began my degree and ": the page shows it only when a script reveals it  [1440-io-07-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  FAIL hidden-content  section#journey > ol.relative > li.relative.grid:nth-of-type(5) > span.font-mono.text-base  "2025 – 2026"
+       with no IntersectionObserver callback (a script that never gets that far) 15 lines stay hidden on screen 8, 4 s after load (opacity 0): "IT & Lab Assistant", "RAND Institute", "Maintained the insti": the page shows it only when a script reveals it  [1440-io-08-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  FAIL hidden-content  div.mx-auto.grid > div:nth-of-type(1) > div.mt-8 > a.plaque.plaque-whatsapp  "Message on WhatsApp"
+       with no IntersectionObserver callback (a script that never gets that far) 13 lines stay hidden on screen 9, 4 s after load (opacity 0): "Email", "blnd.bjar121@gmail.c", "Phone": the page shows it only when a script reveals it  [1440-io-09-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  FAIL hero-screen     main#main > div.page-in  "Taking new projectsWebsites, apps and PO"
+       the hero ends at 7696px on a 900px screen, 6796px below the fold: it ends at the fold, 1px either way (SR-1)  [1440-rhythm-01-hero-screen.jpg]
+       fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  FAIL section-height  footer.relative.bg-asphalt  "Blnd© Blnd Bjar Ismail. Founder of Coda "
+       the section is 325px tall (0.4 screens), 575px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)  [1440-rhythm-05-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  footer.relative.bg-asphalt  "Blnd© Blnd Bjar Ismail. Founder of Coda "
+       the section starts at 7696px, 404px above the screen grid (9 x 900px): sections start on whole screens (SR-2)  [1440-rhythm-06-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  footer.relative.bg-asphalt  "Blnd© Blnd Bjar Ismail. Founder of Coda "
+       the section's content does not fit it: its lowest content ends 293px below its top, past 253px (the section less 72px of bottom padding) (SR-2)  [1440-rhythm-07-section-height.jpg]
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL one-section     footer.relative.bg-asphalt > div.mx-auto.max-w-7xl > p.type-wide.select-none  "Blnd"
+       the screen at scroll 7120px (the top of section 2) shows 324px of section 2 and the heading of section 2 whole and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [1440-rhythm-08-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     main#main > div.page-in  "Taking new projectsWebsites, apps and PO"
+       a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)  [1440-rhythm-09-one-section.jpg]
+       fix: put every block of <main> in a <section>, and give a band its own section instead of a ground inside one
+  FAIL one-heading     h2#projects-title  "Sites we've handed over."
+       the hero holds an h2 (5): its heading is the h1, and an h2 opens the next section (SR-5)  [1440-rhythm-10-one-heading.jpg]
+       fix: give each section one h2, first in its .wrap, and the hero only its h1
+  FAIL container-edges footer.relative.bg-asphalt  "Blnd© Blnd Bjar Ismail. Founder of Coda "
+       the content of section 2 runs 80px from the left and 80px from the right (read from its outermost blocks: no .wrap): the page's container starts at 0px (one container, equal margins, 2px either way) (SR-6)  [1440-rhythm-11-container-edges.jpg]
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges main#main > div.page-in  "Taking new projectsWebsites, apps and PO"
+       the content of section 1 runs 0px from the left and 0px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 1 more like it: "BlndCoda TechWorkCoda Te") (SR-6)  [1440-rhythm-12-container-edges.jpg]
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges a.skip-link  "Skip to content"
+       a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges header.fixed.inset-x-0  "BlndCoda TechWorkCoda TechAboutJourneyCo"
+       a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 3 more like it: "Blnd© Blnd Bjar Ismail. ", "Taking new projectsWebsi", "Blnd© Blnd Bjar Ismail. ") (SR-6)  [1440-rhythm-13-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges footer.relative.bg-asphalt > div.tape-edge
+       a box runs 0-1440px, outside the container lines of section 2 at 80-1360px: full width is for background layers and grounds only (SR-6)  [1440-rhythm-14-container-edges.jpg]
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges div.mx-auto.grid > div:nth-of-type(2) > figure > figcaption.flex.items-center  "Now showingLattafa perfume businesslatta"
+       1 text block starts on a left line at x 880, 880px from the container's left: text starts on the container's left, or on one split line (x 610, 732, 854) (SR-6)  [1440-rhythm-15-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges section#projects > div.mb-10.grid > div > p.max-w-md.text-lg  "Real systems for real businesses across "
+       1 text block starts on a left line at x 835, 835px from the container's left: text starts on the container's left, or on one split line (x 610, 732, 854) (and 17 more like it: x 642, x 408, x 344) (SR-6)  [1440-rhythm-16-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges section#journey > ol.relative > li.relative.grid:nth-of-type(1)  "2021Started Computer ScienceNawroz Unive"
+       a box over half the container wide runs 112-1328px, not on the container's lines at 0-1440px (and 8 more like it: "2022First freelance proj", "2024Founded Coda TechCod", "2025GraduatedNawroz Univ") (SR-6)  [1440-rhythm-17-container-edges.jpg]
+       fix: run the picture or box from the container's left line to its right line, or put it in a row or a split
+  FAIL row-lines       section#projects > ul.grid.gap-6  "LiveLattafa Perfume Business SystemA com"
+       a row of 2 items: its first item starts at 112px, the container's left line at 0px; its last item ends at 1328px, the container's right line at 1440px (2px either way) (SR-7)  [1440-rhythm-18-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL row-lines       div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(1)  "Web DevelopmentFast, SEO-friendly websit"
+       a row of 3 items: its first item starts at 654px, its column's left line at 642px; its last item ends at 1316px, its column's right line at 1328px; its items are 28/49/49px tall, not one height (2px either way) (SR-7)  [1440-rhythm-19-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL row-lines       div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(2)  "Web ApplicationsDashboards, SaaS platfor"
+       a row of 3 items: its first item starts at 654px, its column's left line at 642px; its last item ends at 1316px, its column's right line at 1328px; its items are 28/49/49px tall, not one height (2px either way) (and 4 more like it: "UI / UX DesignClean, con", "Mobile AppsCross-platfor", "APIs & IntegrationsREST/") (SR-7)  [1440-rhythm-20-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL row-lines       main#main > div.page-in > section.relative.overflow-hidden  "MongoDBPrismaDockerGitRESTGraphQLFigmaVe"
+       a clipped carousel: 2 items cut at rest (SR-7)  [1440-rhythm-21-row-lines.jpg]
+       fix: show every item inside the container, or stack them: no sideways scroller, no half-cut carousel
+  FAIL row-lines       main#main > div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(1)  "MongoDBPrismaDockerGitRESTGraphQLFigmaVe"
+       a clipped carousel: its window runs -16-1456px, not on the container at 0-1440px; 1 item cut at rest (SR-7)  [1440-rhythm-22-row-lines.jpg]
+       fix: show every item inside the container, or stack them: no sideways scroller, no half-cut carousel
+  FAIL row-lines       main#main > div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(2)  "TypeScriptJavaScriptReactNext.jsNode.jsE"
+       a clipped carousel: its window runs -16-1456px, not on the container at 0-1440px; 2 items cut at rest (SR-7)  [1440-rhythm-23-row-lines.jpg]
+       fix: show every item inside the container, or stack them: no sideways scroller, no half-cut carousel
+  FAIL split-pair      section#top > div.mx-auto.grid  "Taking new projectsWebsites, apps and PO"
+       the two columns of the split start 154px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)  [1440-rhythm-24-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+  FAIL split-pair      section#projects > div.mb-10.grid  "Sites we've handed over.Real systems for"
+       the two columns of the split start 14px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)  [1440-rhythm-25-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+  FAIL split-pair      section#agency > div.mx-auto.grid  "Coda Tech is the builder.Coda Tech is a "
+       the split's columns are off the page's one pair of lines: its right column starts at x 642, the first split's at 849; its right column starts at x 642, on none of the split lines 610 (k=5), 732 (k=6), 854 (k=7) (SR-8)  [1440-rhythm-26-split-pair.jpg]
+       fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  FAIL split-pair      section#about  "One builder, from foundation to facade.I"
+       the split's columns are off the page's one pair of lines: its right column starts at x 642, the first split's at 849; its right column starts at x 642, on none of the split lines 610 (k=5), 732 (k=6), 854 (k=7) (SR-8)  [1440-rhythm-27-split-pair.jpg]
+       fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  FAIL split-pair      section#contact > div.mx-auto.grid  "Start a project.Tell me what your busine"
+       the split's columns are off the page's one pair of lines: its right column starts at x 639, the first split's at 849; its right column starts at x 639, on none of the split lines 610 (k=5), 732 (k=6), 854 (k=7) (and 2 more like it: "Sites we've handed over.", "Taking new projectsWebsi") (SR-8)  [1440-rhythm-28-split-pair.jpg]
+       fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  FAIL split-pair      section#top > div.mx-auto.grid  "Taking new projectsWebsites, apps and PO"
+       the split does not run edge to edge on the container: its left column starts at 112px, the container's left at 0px; its right column ends at 1328px, the container's right at 1440px (SR-8)  [1440-rhythm-29-split-pair.jpg]
+       fix: run the split from the container's left line to its right line
+  FAIL split-pair      section#contact > div.mx-auto.grid  "Start a project.Tell me what your busine"
+       the split does not run edge to edge on the container: its left column starts at 112px, the container's left at 0px; its right column ends at 1328px, the container's right at 1440px (SR-8)  [1440-rhythm-30-split-pair.jpg]
+       fix: run the split from the container's left line to its right line
+  FAIL split-pair      section#projects > div.mb-10.grid  "Sites we've handed over.Real systems for"
+       the split does not run edge to edge on the container: its left column starts at 112px, the container's left at 0px; its right column ends at 1328px, the container's right at 1440px (and 2 more like it: "Coda Tech is the builder", "One builder, from founda") (SR-8)  [1440-rhythm-31-split-pair.jpg]
+       fix: run the split from the container's left line to its right line
+  FAIL section-height  footer.relative.bg-asphalt  "Blnd© Blnd Bjar Ismail. Founder of Coda "
+       with every answer and tab open, the section's content does not fit it: its lowest content ends 293px below its top, past 253px (the section less 72px of bottom padding) (SR-2)  [1440-rhythm-32-section-height.jpg]
+       fix: show answers and panels open and size the section for its open content, or make it two screens (.g2)
+  FAIL section-height  footer.relative.bg-asphalt  "Blnd© Blnd Bjar Ismail. Founder of Coda "
+       with every answer and tab open, the section starts at 10859px, 59px below the screen grid (12 x 900px): sections start on whole screens (SR-2)  [1440-rhythm-33-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  main#main > div.page-in  "Taking new projectsWebsites, apps and PO"
+       with every answer and tab open the section is 10859px tall, not 7696px: nothing in a section may change its height after load (SR-2)  [1440-rhythm-34-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  FAIL section-height  footer.relative.bg-asphalt  "Blnd© Blnd Bjar Ismail. Founder of Coda "
+       with every answer and tab open the section is 325px tall, not 325px, and starts at 10859px, not 7696px: nothing in a section may change its height after load (SR-2)  [1440-rhythm-35-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  FAIL section-height  section#projects > div.mt-12.flex > button.plaque.plaque-light  "Show fewer boards"
+       opening "Show fewer boards" changes main#main > div.page-in from 7696 to 10859px: nothing in a section may change its height after load (SR-2)  [1440-rhythm-36-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+
+390x844  19 screens  61 FAIL  32 WARN
+  FAIL spill           main#main > div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(2)  "TypeScript JavaScript React Next.js Node"
+       runs 37px past the bottom edge of the panel it sits on (main#main > div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(1))  [390-09-spill.jpg]
+       fix: keep the box inside the panel it starts on: shrink it, or grow the panel to hold it
+  FAIL off-viewport    section#top > div.mx-auto.grid > div:nth-of-type(1) > div.board.board-frame  "Blnd Bjar Ismail Founder and lead develo"
+       runs 20px off the right side of the screen  [390-01-off-viewport.jpg]
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL off-viewport    (the page)
+       the page is 410px wide on a 390px screen and scrolls sideways
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL overlap-text    div.flex.flex-1 > dl.board-rows.mt-4 > div:nth-of-type(1) > dt  "Client"
+       lies over the text "A complete perfume business system: poin" (div.flex.flex-1 > p.mt-3.line-clamp-2)  [390-24-overlap-text.jpg]
+       fix: move the box off the text (or the text off the box)
+  FAIL collide         div.h-full > a.board.group > div.flex.flex-1 > p.mt-3.line-clamp-2  "A complete perfume business system: poin"
+       the words "A complete perfume business syst" lie over "Client": two lines in one place  [390-25-collide.jpg]
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)
+  FAIL cut-text        div.mx-auto.grid > div:nth-of-type(1) > div:nth-of-type(2) > p.mt-6.text-lg  "I'm Blnd, founder and lead developer of "
+       cut 12px by the right edge of the screen (and 5 more like it: "Laravel 13 · React · Typ", "Next.js · React · Arabic", "Bootstrap 5 · JavaScript", "Node.js · Express · Java", ...)  [390-02-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  FAIL cut-text        figcaption.flex.items-center > span.min-w-0 > span.type-board.block > span.ms-2.font-mono  "harekar.coda-agency.net"
+       cut 21px at the right by the overflow of figure > figcaption.flex.items-center > span.min-w-0 > span.type-board.block  [390-10-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  FAIL marquee         div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(2) > div.tape-run.flex  "TypeScript JavaScript React Next.js Node"
+       a running line of text, cut mid-word at the edge of the screen in every still  [390-11-marquee.jpg]
+       fix: drop the running line, or set it as full words that fit the screen
+  FAIL scroll-reveal   h2#projects-title  "Sites we've handed over."
+       10 parts of this section animate in when scrolled into view (fades in from 0.0, drops 22px, turns 2.2°): h2#projects-title, div, div.h-full, div.h-full, div.h-full, ...  [390-12-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   h2#agency-title  "Coda Tech is the builder."
+       10 parts of this section animate in when scrolled into view (fades in from 0.0, rises 28px): h2#agency-title, div:nth-of-type(1), div.mt-10.flex, h3.type-board.mb-4, li.group.grid:nth-of-type(1), ...  [390-40-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   h2#about-title  "One builder, from foundation to facade."
+       6 parts of this section animate in when scrolled into view (fades in from 0.0, drops 22px, turns 2.2°): h2#about-title, div:nth-of-type(1), div:nth-of-type(2), div:nth-of-type(3), div.board.mt-8, ...  [390-51-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   h2#journey-title  "The schedule so far."
+       8 parts of this section animate in when scrolled into view (fades in from 0.0, rises 28px): h2#journey-title, li.relative.grid:nth-of-type(1), li.relative.grid:nth-of-type(2), li.relative.grid:nth-of-type(3), li.relative.grid:nth-of-type(4), ...  [390-58-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   h2#contact-title  "Start a project."
+       5 parts of this section animate in when scrolled into view (fades in from 0.0, drops 22px, turns 2.2°): h2#contact-title, div:nth-of-type(1), div.mt-8, div.mt-10.space-y-6, div:nth-of-type(2)  [390-72-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > div.mb-10.grid > div  "Real systems for real businesses across "
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-13-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(1) > div.h-full  "Live Lattafa Perfume Business System A c"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [390-26-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(2) > div.h-full  "Live Harekar Group A multilingual corpor"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [390-31-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(3) > div.h-full  "Live Padel House Website, court booking,"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [390-32-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(4) > div.h-full  "Live Verda Padel A bold, modern website "
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [390-35-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(5) > div.h-full  "Live Z Padel Court booking for Z Padel i"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [390-36-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(6) > div.h-full  "Live Dlovan Curtains An elegant showroom"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [390-37-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(7) > div.h-full  "Live Dubai Skin An online store for Duba"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [390-38-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#projects > ul.grid.gap-6 > li:nth-of-type(8) > div.h-full  "Live Jango Furniture An online furniture"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [390-39-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#agency > div.mx-auto.grid > div:nth-of-type(1) > div:nth-of-type(1)  "Coda Tech is a digital agency that helps"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-41-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#agency > div.mx-auto.grid > div:nth-of-type(1) > div.mt-10.flex  "Visit Coda Tech"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-42-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#agency > div.mx-auto.grid > div:nth-of-type(2) > h3.type-board.mb-4  "Scope of work"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-44-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(1)  "Web Development Fast, SEO-friendly websi"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-45-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(2)  "Web Applications Dashboards, SaaS platfo"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-46-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(3)  "UI / UX Design Clean, conversion-focused"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-47-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(4)  "Mobile Apps Cross-platform apps that sha"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-48-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(5)  "APIs & Integrations REST/GraphQL APIs, p"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-49-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   div.mx-auto.grid > div:nth-of-type(2) > ul.border-t > li.group.grid:nth-of-type(6)  "Maintenance & Hosting Deployment, monito"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-52-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#about > div > div.mt-8.space-y-5 > div:nth-of-type(1)  "I'm a full stack developer who loves tur"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-53-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#about > div > div.mt-8.space-y-5 > div:nth-of-type(2)  "I graduated from Nawroz University in 20"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-54-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#about > div > div.mt-8.space-y-5 > div:nth-of-type(3)  "I currently serve as an IT Specialist at"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-55-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#about > div > div.board.mt-8  "Education Nawroz University Bachelor's d"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [390-56-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#about > figure.board.blueprint  "+3 Roof plant Tools & DevOps Git Docker "
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [390-59-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > span.absolute.bottom-0
+       starts "transform" (1.6 s) the moment it is scrolled into view (an IntersectionObserver)  [390-68-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(1)  "2021 Started Computer Science Nawroz Uni"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-62-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(2)  "2022 First freelance projects Freelance "
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-63-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(3)  "2024 Founded Coda Tech Coda Tech Started"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-64-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(4)  "2025 Graduated Nawroz University Finishe"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-65-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(5)  "2025 – 2026 IT & Lab Assistant RAND Inst"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-69-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(6)  "2026 – Now IT Specialist KRG · Departmen"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-70-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#journey > ol.relative > li.relative.grid:nth-of-type(7)  "Now Founder & Full Stack Developer Coda "
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-73-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#contact > div.mx-auto.grid > div:nth-of-type(1) > div:nth-of-type(1)  "Tell me what your business needs: a webs"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-74-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#contact > div.mx-auto.grid > div:nth-of-type(1) > div.mt-8  "Message on WhatsApp"
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-75-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#contact > div.mx-auto.grid > div:nth-of-type(1) > div.mt-10.space-y-6  "Email blnd.bjar121@gmail.com Phone +964 "
+       starts "opacity" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)  [390-77-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal   section#contact > div.mx-auto.grid > div:nth-of-type(2)  "Project request Your name Your email Wha"
+       starts "opacity" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)  [390-78-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL no-visual       section#agency  "Coda Tech is the builder."
+       no picture, effect or mock in this section; a feature section needs a visual  [390-50-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual       section#journey  "The schedule so far."
+       no picture, effect or mock in this section; a feature section needs a visual  [390-66-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL button-styles   (one screen)
+       3 button styles on one screen: soft, fill #17181a ("Start a project"); soft, fill #f7f6f2 ("See the work"); soft, outline #ffffff ("عربي"); the odd one out: "عربي"  [390-03-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL button-styles   (the page)
+       5 button styles on the page: soft, outline #ffffff x1 ("عربي"); soft, fill #17181a x2 ("Start a project"); soft, fill #f7f6f2 x2 ("See the work"); soft, fill #ffc21a x1 ("Visit Coda Tech"); soft, fill #0b6b3a x1 ("Message on WhatsApp")  [390-04-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL heading-scale   h2#projects-title  "Sites we've handed over."
+       an h2 at 41.6px, as large as the h1 (38.4px) or larger (and 2 more like it: "Coda Tech is the builder", "One builder, from founda")  [390-14-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL off-grid        div:nth-of-type(3) > ul.flex.flex-wrap > li:nth-of-type(1) > a.inline-flex.min-h-10  "GitHub"
+       left edge at 36px, 16px off the page margin at 20px (44 elements, like p.mb-2.text-sm); 1 more in this section off the grid too (a.inline-flex.min-h-10 at 36px)  [390-79-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL right-edge      div.mx-auto.grid > div:nth-of-type(2) > figure > div.bg-asphalt
+       its right edge runs 2px past the content's right edge (370px, where 10 boxes end)  [390-15-right-edge.jpg]
+       fix: end it on the content's right edge, like the other blocks of its section
+  FAIL tilt            figure > div.bg-asphalt > div.trivision.w-full > div.tv-slat:nth-of-type(1)
+       turned in 3D (and 44 more like it: div.tv-slat:nth-of-type(2), div.tv-slat:nth-of-type(3), div.tv-slat:nth-of-type(4), div.tv-slat:nth-of-type(5), ...)  [390-16-tilt.jpg]
+       fix: set it straight
+  FAIL tilt            main#main > div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(1)  "MongoDB Prisma Docker Git REST GraphQL F"
+       rotated 1.6°  [390-17-tilt.jpg]
+       fix: set it straight
+  FAIL tilt            main#main > div.page-in > section.relative.overflow-hidden > div.tape.relative:nth-of-type(2)  "TypeScript JavaScript React Next.js Node"
+       rotated -1.8°  [390-18-tilt.jpg]
+       fix: set it straight
+  FAIL contrast        div.relative.grid > div.flex.items-start > span > span.block.font-mono  "-1"
+       body text over a effect reads at 3.7:1 at its worst tenth (needs 4.5:1), on a busy ground (and 1 more like it: "Phone")  [390-60-contrast.jpg]
+       fix: put the text on a calm part of the picture, or on a solid panel
+  FAIL text-contrast   section#projects > div.mb-10.grid > div > p.max-w-md.text-lg  "Real systems for real businesses across "
+       body text in #484a4f on #e4e1da reads 6.79:1 (needs 7:1)  [390-19-text-contrast.jpg]
+       fix: body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels
+  FAIL section-tile    main#main > div.page-in > section.relative.overflow-hidden  "MongoDB Prisma Docker Git REST GraphQL F"
+       the section is 196px tall (0.23 screens at 390x844), shorter than the screen: its tile (the screen from its top) shows 196px of it and 648px of the next section, its heading "Sites we've handed over." on screen
+       fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  WARN tap-size        header.fixed.inset-x-0 > nav.relative.z-10 > a.group.flex  "Blnd"
+       a 40x23px tap target: under the 44px a phone needs  [390-05-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        header.fixed.inset-x-0 > nav.relative.z-10 > div.flex.items-center > a.inline-flex.min-h-10  "عربي"
+       a 52x40px tap target: under the 44px a phone needs  [390-06-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        header.fixed.inset-x-0 > nav.relative.z-10 > div.flex.items-center > button.relative.h-10
+       a 40x40px tap target: under the 44px a phone needs  [390-07-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        div:nth-of-type(2) > figure > figcaption.flex.items-center > button.grid.h-10
+       a 40x40px tap target: under the 44px a phone needs  [390-20-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        section#projects > div.mb-10.flex > button.min-h-10.px-4:nth-of-type(1)  "All"
+       a 49x40px tap target: under the 44px a phone needs  [390-27-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        section#projects > div.mb-10.flex > button.min-h-10.px-4:nth-of-type(2)  "POS & Retail"
+       a 114x40px tap target (and 5 more like it on this screen): under the 44px a phone needs  [390-28-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        div.mt-2.flex > div.min-w-0 > p.text-sm.font-medium > a.underline.decoration-rule  "Nawroz University"
+       a 114x15px tap target (and 2 more like it on this screen): under the 44px a phone needs  [390-67-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        div.mt-2.flex > div.min-w-0 > p.text-sm.font-medium > a.underline.decoration-rule  "KRG · Department of Information Technolo"
+       a 206x35px tap target: under the 44px a phone needs  [390-71-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        div:nth-of-type(1) > div.mt-10.space-y-6 > div:nth-of-type(1) > button.group.flex  "blnd.bjar121@gmail.com"
+       a 272x28px tap target: under the 44px a phone needs  [390-76-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        div:nth-of-type(1) > div.mt-10.space-y-6 > div:nth-of-type(2) > a.font-mono.text-xl  "+964 750 730 8005"
+       a 204x26px tap target: under the 44px a phone needs  [390-80-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        div:nth-of-type(3) > ul.flex.flex-wrap > li:nth-of-type(1) > a.inline-flex.min-h-10  "GitHub"
+       a 78x40px tap target (and 3 more like it on this screen): under the 44px a phone needs
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        div.mx-auto.max-w-7xl > div.mt-8.flex > div.flex.flex-wrap > a.transition:nth-of-type(1)  "GitHub"
+       a 45x20px tap target (and 4 more like it on this screen): under the 44px a phone needs
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN cut-text        figure > figcaption.flex.items-center > span.min-w-0 > span.type-board.block  "Harekar Groupharekar.coda-agency.net"
+       shortened with an ellipsis (and 2 more like it: "Python · Flask · Cloudfl", "HTML · CSS · JavaScript")  [390-21-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN cut-text        div.h-full > a.board.group > div.flex.flex-1 > p.mt-3.line-clamp-2  "A complete perfume business system: poin"
+       clamped to 2 lines (and 7 more like it: "A multilingual corporate", "Website, court booking, ", "A bold, modern website f", "Court booking for Z Pade", ...)  [390-29-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN cta             section#about  "One builder, from foundation to facade."
+       a section over 1.5 screens long with no link or button in it  [390-57-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN heading-scale   a.board.group > div.flex.flex-1 > div.flex.items-center > h3.type-board.text-3xl  "Lattafa Perfume Business System"
+       h3 headings in 2 sizes, 24px ("Padel House") to 30px (x1.25)  [390-30-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  WARN busy-ground     div.relative.grid > div.flex.items-start > span > span.type-board.block  "Foundation"
+       text over a busy part of a effect (its luminance varies by 0.17 under the words) (and 1 more like it: "Database")  [390-61-busy-ground.jpg]
+       fix: move the text to a calm part of the picture, or put it on a panel
+  WARN section-gaps    section#top / main#main > div.page-in > section.relative.overflow-hidden
+       126px between these sections, -29% against the median 179px of gaps at a change of ground  [390-22-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main#main > div.page-in > section.relative.overflow-hidden / section#projects
+       97px between these sections, -46% against the median 179px of gaps at a change of ground  [390-23-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       div.h-full > a.board.group > div.relative.overflow-hidden > img.object-cover.object-top  "image"
+       5 photographs in more than one look: warm and cool photographs mixed (b* -8 to +10); the odd one out is image  [390-33-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN link-styles     div:nth-of-type(3) > ul.flex.flex-wrap > li:nth-of-type(1) > a.inline-flex.min-h-10  "GitHub"
+       text links in 3 looks: underline, regular (6, like "Nawroz University"); no line, bold (4, like "GitHub"); no line, regular (5, like "GitHub")
+       fix: give text links one look wherever they sit: one underline, one weight
+  WARN fake-button     section#top > div.mx-auto.grid > div:nth-of-type(1) > div.mb-6.inline-flex  "Taking new projects"
+       "Taking new projects" looks like a button (soft, fill #17181a, the same look as the page's buttons) but is not a link or a button  [390-08-fake-button.jpg]
+       fix: make it a real link or button, or drop its button look
+  WARN photo-repeat    div.h-full > a.board.group > div.relative.overflow-hidden > img.object-cover.object-top  "image"
+       the photograph image is shown 6 times on the page: a picture the visitor has already seen  [390-34-photo-repeat.jpg]
+       fix: show each photograph once: a different picture of what this section names, or none
+  WARN button-contrast section#projects > div.mt-12.flex > button.plaque.plaque-light  "Show all 23 projects"
+       the button "Show all 23 projects" (#f7f6f2) stands only 1.23:1 off the ground around it: it reads as part of the ground, or as switched off  [390-43-button-contrast.jpg]
+       fix: give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink
+  WARN hero-screen     body
+       not measured at 390px: window.innerHeight is 888, one screen is exactly 844px at 390x844 (900 at 1440x900, 844 at 390x844)
+       fix: make the page load and lay out at this width (the probe error says what stopped it), then run the check again
+  WARN section-height  body
+       not measured at 390px: window.innerHeight is 888, one screen is exactly 844px at 390x844 (900 at 1440x900, 844 at 390x844)
+       fix: make the page load and lay out at this width (the probe error says what stopped it), then run the check again
+  WARN section-air     body
+       not measured at 390px: window.innerHeight is 888, one screen is exactly 844px at 390x844 (900 at 1440x900, 844 at 390x844)
+       fix: make the page load and lay out at this width (the probe error says what stopped it), then run the check again
+  WARN one-section     body
+       not measured at 390px: window.innerHeight is 888, one screen is exactly 844px at 390x844 (900 at 1440x900, 844 at 390x844)
+       fix: make the page load and lay out at this width (the probe error says what stopped it), then run the check again
+  WARN one-heading     body
+       not measured at 390px: window.innerHeight is 888, one screen is exactly 844px at 390x844 (900 at 1440x900, 844 at 390x844)
+       fix: make the page load and lay out at this width (the probe error says what stopped it), then run the check again
+  WARN container-edges body
+       not measured at 390px: window.innerHeight is 888, one screen is exactly 844px at 390x844 (900 at 1440x900, 844 at 390x844)
+       fix: make the page load and lay out at this width (the probe error says what stopped it), then run the check again
+  WARN row-lines       body
+       not measured at 390px: window.innerHeight is 888, one screen is exactly 844px at 390x844 (900 at 1440x900, 844 at 390x844)
+       fix: make the page load and lay out at this width (the probe error says what stopped it), then run the check again
+  WARN split-pair      body
+       not measured at 390px: window.innerHeight is 888, one screen is exactly 844px at 390x844 (900 at 1440x900, 844 at 390x844)
+       fix: make the page load and lay out at this width (the probe error says what stopped it), then run the check again
+  (probe error) rhythm: window.innerHeight is 888, one screen is exactly 844px at 390x844 (900 at 1440x900, 844 at 390x844)
+
+first screen at 1280, 1152, 1024, 896, 768  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  4 FAIL
+  WARN tap-size        [320] header.fixed.inset-x-0 > nav.relative.z-10 > a.group.flex  "Blnd"
+       a 40x23px tap target: under the 44px a phone needs  [narrow-320-01-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] header.fixed.inset-x-0 > nav.relative.z-10 > div.flex.items-center > a.inline-flex.min-h-10  "عربي"
+       a 52x40px tap target: under the 44px a phone needs  [narrow-320-02-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] header.fixed.inset-x-0 > nav.relative.z-10 > div.flex.items-center > button.relative.h-10
+       a 40x40px tap target: under the 44px a phone needs
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] div:nth-of-type(2) > figure > figcaption.flex.items-center > button.grid.h-10
+       a 40x40px tap target: under the 44px a phone needs  [narrow-320-04-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] section#projects > div.mb-10.flex > button.min-h-10.px-4:nth-of-type(1)  "All"
+       a 49x40px tap target: under the 44px a phone needs  [narrow-320-05-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] section#projects > div.mb-10.flex > button.min-h-10.px-4:nth-of-type(2)  "POS & Retail"
+       a 114x40px tap target (and 5 more like it on this screen): under the 44px a phone needs  [narrow-320-06-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  FAIL collide         [320] div.h-full > a.board.group > div.flex.flex-1 > p.mt-3.line-clamp-2  "A complete perfume business system: poin"
+       the words "A complete perfume business syst" lie over "Client": two lines in one place
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)
+  WARN tap-size        [320] div.mt-2.flex > div.min-w-0 > p.text-sm.font-medium > a.underline.decoration-rule  "Nawroz University"
+       a 114x15px tap target (and 1 more like it on this screen): under the 44px a phone needs
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] div:nth-of-type(1) > div.mt-10.space-y-6 > div:nth-of-type(1) > button.group.flex  "blnd.bjar121@gmail.com"
+       a 272x28px tap target: under the 44px a phone needs
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] div:nth-of-type(1) > div.mt-10.space-y-6 > div:nth-of-type(2) > a.font-mono.text-xl  "+964 750 730 8005"
+       a 204x26px tap target: under the 44px a phone needs
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] div:nth-of-type(3) > ul.flex.flex-wrap > li:nth-of-type(1) > a.inline-flex.min-h-10  "GitHub"
+       a 78x40px tap target (and 2 more like it on this screen): under the 44px a phone needs
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] div.mx-auto.max-w-7xl > div.mt-8.flex > div.flex.flex-wrap > a.transition:nth-of-type(1)  "GitHub"
+       a 45x20px tap target (and 4 more like it on this screen): under the 44px a phone needs
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  FAIL off-viewport    [320] header.fixed.inset-x-0 > nav.relative.z-10  "Blnd عربي"
+       at 320px wide it runs 90px past the screen's right edge (the page is 410px wide and scrolls sideways)  [narrow-320-07-off-viewport.jpg]
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL off-viewport    [320] section#top > div.mx-auto.grid > div.lg:col-span-7  "Taking new projects Websites, apps and P"
+       at 320px wide it runs 90px past the screen's right edge (the page is 410px wide and scrolls sideways)  [narrow-320-08-off-viewport.jpg]
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL off-viewport    [320] section#top > div.mx-auto.grid > div.lg:col-span-5  "Now showing Lattafa perfume businesslatt"
+       at 320px wide it runs 90px past the screen's right edge (the page is 410px wide and scrolls sideways)  [narrow-320-09-off-viewport.jpg]
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            PASS nav                    PASS nav-covers             
+  FAIL spill                  FAIL off-viewport           PASS fold-card              
+  PASS hover-spill            FAIL overlap-text           FAIL collide                
+  WARN tap-size               PASS row-gap                FAIL cut-text               
+  PASS fold-cut               FAIL marquee                PASS scroll-linked          
+  FAIL scroll-reveal          PASS pinned                 FAIL loop-pause             
+  PASS reduced-motion         FAIL hidden-content         PASS webgl                  
+  FAIL no-visual              PASS text-only              PASS card-visual            
+  PASS hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            FAIL button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  WARN cta                    PASS pricing-tiers          WARN copy-headline          
+  PASS copy-fact              FAIL copy-headings          WARN copy-buttons           
+  WARN copy-actions           FAIL heading-scale          FAIL stagger                
+  PASS top-stagger            FAIL off-grid               PASS col-edge               
+  FAIL right-edge             PASS centre-axis            FAIL tilt                   
+  FAIL contrast               FAIL text-contrast          PASS body-size              
+  WARN busy-ground            FAIL section-gaps           PASS proximity              
+  PASS hole                   PASS links                  PASS forms                  
+  FAIL photo-upscale          WARN photo-set              PASS photo-credit           
+  PASS nav-family             PASS nav-labels             WARN link-styles            
+  PASS heading-align          PASS label-centre           WARN fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           WARN copy-length            PASS nav-current            
+  PASS progress-bar           WARN photo-repeat           WARN button-contrast        
+  PASS photo-print            PASS grounds                WARN split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             PASS hover                  FAIL hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           FAIL effect-kind            
+  PASS hero-enter             WARN moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  FAIL phone-number           FAIL hero-screen            FAIL section-height         
+  WARN section-air            FAIL one-section            FAIL one-heading            
+  FAIL container-edges        FAIL row-lines              FAIL split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  FAIL section-tile           PASS empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             FAIL focus-visible          
+  PASS focus-hidden           PASS skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              WARN share-meta             
+  PASS action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 WARN form-fields            
+  PASS form-send              
+
+total  179 FAIL  65 WARN  (crops and report.json in E:\.tmp\taste-skill-consistency\localhost-3000)

@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Blnd Bjar portfolio: how a page is built",
+    "output": "skill-tests/archify/portfolio-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/blnd33/BlndBjar.git",
+      "revision": "438143aca9dee702ab195263611591c3ddd203fc",
+      "provider": "github",
+      "link_mode": "web"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "visitor",
+      "type": "external",
+      "label": "Visitor",
+      "sublabel": "browser, English or Arabic"
+    },
+    {
+      "id": "routes",
+      "type": "frontend",
+      "label": "Route groups",
+      "sublabel": "(en) / and (ar) /ar, each with /projects/[slug]",
+      "sources": [
+        { "path": "src/app/(en)/layout.tsx", "line": 1, "end_line": 14 },
+        { "path": "src/app/(ar)/ar/layout.tsx", "line": 1, "end_line": 15 },
+        { "path": "src/app/(en)/projects/[slug]/page.tsx", "line": 1, "end_line": 11 }
+      ]
+    },
+    {
+      "id": "shell",
+      "type": "frontend",
+      "label": "RootShell",
+      "sublabel": "html lang and dir, metadata, navbar, footer",
+      "sources": [
+        { "path": "src/components/RootShell.tsx", "line": 13, "end_line": 32 },
+        { "path": "src/components/RootShell.tsx", "line": 37, "end_line": 53 }
+      ]
+    },
+    {
+      "id": "effects",
+      "type": "frontend",
+      "label": "Motion layer",
+      "sublabel": "Lenis scroll, preloader, cursor",
+      "sources": [
+        { "path": "src/components/RootShell.tsx", "line": 7, "end_line": 9 },
+        { "path": "src/components/SmoothScroll.tsx", "line": 1, "end_line": 52 }
+      ]
+    },
+    {
+      "id": "home",
+      "type": "frontend",
+      "label": "HomeView",
+      "sublabel": "Hero, About, Agency, Projects, Journey, Contact",
+      "sources": [
+        { "path": "src/components/views/HomeView.tsx", "line": 10, "end_line": 22 }
+      ]
+    },
+    {
+      "id": "project",
+      "type": "frontend",
+      "label": "ProjectView",
+      "sublabel": "one page per project slug, with gallery",
+      "sources": [
+        { "path": "src/components/views/ProjectView.tsx", "line": 16, "end_line": 28 },
+        { "path": "src/components/views/ProjectView.tsx", "line": 52, "end_line": 74 }
+      ]
+    },
+    {
+      "id": "i18n",
+      "type": "backend",
+      "label": "I18nProvider",
+      "sublabel": "useI18n(): lang, UI text, content, links",
+      "sources": [
+        { "path": "src/i18n/I18nProvider.tsx", "line": 10, "end_line": 26 },
+        { "path": "src/i18n/config.ts", "line": 1, "end_line": 22 }
+      ]
+    },
+    {
+      "id": "content",
+      "type": "backend",
+      "label": "getContent(lang)",
+      "sublabel": "English data with Arabic text laid over it",
+      "sources": [
+        { "path": "src/i18n/content.ts", "line": 1, "end_line": 36 }
+      ]
+    },
+    {
+      "id": "site-en",
+      "type": "database",
+      "label": "site.ts",
+      "sublabel": "profile, stats, timeline, 23 projects",
+      "sources": [
+        { "path": "src/data/site.ts", "line": 42, "end_line": 52 },
+        { "path": "src/data/site.ts", "line": 150, "end_line": 152 }
+      ]
+    },
+    {
+      "id": "site-ar",
+      "type": "database",
+      "label": "site.ar.ts",
+      "sublabel": "Arabic text per section and project",
+      "sources": [
+        { "path": "src/data/site.ar.ts", "line": 7, "end_line": 15 },
+        { "path": "src/data/site.ar.ts", "line": 76, "end_line": 77 }
+      ]
+    },
+    {
+      "id": "dict",
+      "type": "database",
+      "label": "dictionary.ts",
+      "sublabel": "interface strings, en and ar",
+      "sources": [
+        { "path": "src/i18n/dictionary.ts", "line": 235, "end_line": 235 }
+      ]
+    },
+    {
+      "id": "assets",
+      "type": "cloud",
+      "label": "public/",
+      "sublabel": "project screenshots, logos, photo",
+      "sources": [
+        { "path": "public/projects" },
+        { "path": "public/images" }
+      ]
+    }
+  ],
+  "connections": [
+    { "id": "visit", "from": "visitor", "to": "routes", "label": "GET / or /ar", "variant": "emphasis" },
+    { "id": "wrap", "from": "routes", "to": "shell", "label": "lang en or ar" },
+    { "id": "render-home", "from": "shell", "to": "home", "label": "home page" },
+    { "id": "render-project", "from": "shell", "to": "project", "label": "project page" },
+    { "id": "mount-effects", "from": "shell", "to": "effects", "label": "mounts", "variant": "dashed" },
+    { "id": "provide", "from": "shell", "to": "i18n", "label": "provides lang" },
+    { "id": "home-reads", "from": "home", "to": "i18n", "label": "useI18n()" },
+    { "id": "project-reads", "from": "project", "to": "content", "label": "getLocalizedProject" },
+    { "id": "get-content", "from": "i18n", "to": "content", "label": "getContent" },
+    { "id": "get-dict", "from": "i18n", "to": "dict", "label": "dictionaries[lang]" },
+    { "id": "read-en", "from": "content", "to": "site-en", "label": "base data" },
+    { "id": "read-ar", "from": "content", "to": "site-ar", "label": "Arabic overlay" },
+    { "id": "home-images", "from": "home", "to": "assets", "label": "next/image", "variant": "dashed" },
+    { "id": "project-images", "from": "project", "to": "assets", "label": "screenshots", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Two languages, one codebase",
+      "items": [
+        "English at /, Arabic at /ar: two root layouts share one RootShell",
+        "RootShell sets <html lang> and dir=rtl for Arabic",
+        "Arabic reuses English links, images and stacks; only text is overlaid"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Static by default",
+      "items": [
+        "Next.js 16 with cacheComponents and partial prefetching",
+        "generateStaticParams prerenders every project page in both languages",
+        "No back end: the contact form opens the visitor's email app"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Where to edit",
+      "items": [
+        "All text, links and projects: src/data/site.ts",
+        "Arabic text: src/data/site.ar.ts",
+        "Interface labels: src/i18n/dictionary.ts"
+      ]
+    }
+  ]
+}

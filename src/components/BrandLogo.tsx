@@ -1,11 +1,11 @@
 import Image from "next/image";
 
-/** A brand logo in a rounded tile; light logos get a white tile, the rest a dark one. */
+/** A brand logo on a small square plate; light logos get a white plate, the rest an asphalt one. */
 export default function BrandLogo({
   src,
   alt,
   bg = "dark",
-  className = "h-14 w-14 rounded-2xl p-2",
+  className = "h-12 w-12 p-1.5",
   size = 64,
   priority = false,
 }: {
@@ -17,7 +17,7 @@ export default function BrandLogo({
   priority?: boolean;
 }) {
   return (
-    <span className={`grid shrink-0 place-items-center overflow-hidden border ${bg === "light" ? "border-black/5 bg-white" : "border-white/10 bg-black"} ${className}`}>
+    <span className={`grid shrink-0 place-items-center overflow-hidden rounded-[3px] ${bg === "light" ? "bg-white ring-1 ring-rule" : "bg-asphalt"} ${className}`}>
       <Image src={src} alt={alt} width={size} height={size} priority={priority} className="h-full w-full object-contain" />
     </span>
   );

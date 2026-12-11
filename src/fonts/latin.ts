@@ -1,7 +1,8 @@
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Archivo, Geist_Mono } from "next/font/google";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const display = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });
+/** Archivo carries the whole page: wide for the hoarding headline, condensed for boards, normal for text. */
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
+/** Mono only for measurements and data: years, domains, stacks. */
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-export const latinFonts = `${geistSans.variable} ${geistMono.variable} ${display.variable}`;
+export const latinFonts = `${archivo.variable} ${mono.variable}`;

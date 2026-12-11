@@ -1,78 +1,60 @@
-"use client";
-
-import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useSpring } from "framer-motion";
-import { SectionHeading } from "@/components/ui";
-import { useI18n } from "@/i18n/I18nProvider";
+import { Reveal, SectionTitle } from "@/components/ui";
+import { Datum } from "@/components/world";
+import type { Lang } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionary";
+import { getContent } from "@/i18n/content";
 
-export default function Journey() {
-  const { t: dict, content, lang } = useI18n();
-  const { timeline } = content;
-  const flip = lang === "ar" ? -1 : 1;
-  const ref = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
+/** The career as a site schedule: one ruled line per milestone, a blue level line drawn down the side. */
+export default function Journey({ lang }: { lang: Lang }) {
+  const t = dictionaries[lang].journey;
+  const { timeline } = getContent(lang);
 
   return (
-    <section id="journey" className="relative mx-auto max-w-6xl px-6 py-28 sm:py-36">
-      <SectionHeading index="04" label={dict.journey.label} title={dict.journey.title} />
+    <section id="journey" aria-labelledby="journey-title" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+      <SectionTitle id="journey-title" className="mb-14 max-w-3xl">
+        {t.title}
+      </SectionTitle>
 
-      <ol ref={ref} className="relative ms-3 md:ms-0">
-        {/* track + animated progress line */}
-        <div className="absolute bottom-0 start-0 top-0 w-px bg-line md:start-1/2" />
-        <motion.div
-          style={{ scaleY }}
-          className="absolute bottom-0 start-0 top-0 w-px origin-top bg-gradient-to-b from-accent to-accent-2 md:start-1/2"
-        />
-
-        {timeline.map((t, i) => {
-          const right = i % 2 === 1;
-          return (
-            <li key={t.year + t.title} className="relative mb-14 last:mb-0 md:grid md:grid-cols-2 md:gap-16">
-              <motion.span
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: true, margin: "-40% 0px" }}
-                transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                className="absolute start-0 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_0_6px_var(--bg),0_0_20px_var(--accent)] rtl:translate-x-1/2 md:start-1/2"
-              />
-              <motion.div
-                initial={{ opacity: 0, x: (right ? 40 : -40) * flip }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className={`ps-8 md:ps-0 ${right ? "md:col-start-2" : "md:text-end"}`}
-              >
-                <div className={`flex items-center gap-4 ${right ? "" : "md:flex-row-reverse"}`}>
-                  {t.logo && (
-                    <Image
-                      src={t.logo}
-                      alt=""
-                      width={56}
-                      height={56}
-                      className={`h-14 w-14 shrink-0 rounded-full ring-1 ring-line ${t.logoBg === "dark" ? "bg-black object-contain p-1.5" : "bg-white object-cover"}`}
-                    />
+      <ol className="relative">
+        <span aria-hidden data-reveal="draw-y" suppressHydrationWarning className="absolute bottom-0 start-[0.6rem] top-0 w-0.5 bg-blue md:start-[11.1rem]" />
+        {timeline.map((item, i) => (
+          <Reveal
+            as="li"
+            key={item.year + item.title}
+            delay={Math.min(i, 4) * 0.05}
+            className="relative grid gap-x-8 border-b border-rule py-7 ps-9 first:border-t md:grid-cols-[10rem_1fr] md:ps-0"
+          >
+            <span dir="ltr" className="font-mono text-base font-semibold text-blue md:pt-1 md:text-end rtl:text-right md:rtl:text-left">
+              {item.year}
+            </span>
+            <Datum className="absolute start-0 top-8 h-3.5 w-5 md:start-[10.5rem]" />
+            <div className="mt-2 flex gap-4 md:mt-0 md:ps-10">
+              {item.logo && (
+                <Image
+                  src={item.logo}
+                  alt=""
+                  width={52}
+                  height={52}
+                  className={`h-12 w-12 shrink-0 rounded-[3px] ring-1 ring-rule ${item.logoBg === "dark" ? "bg-asphalt object-contain p-1.5" : "bg-white object-cover"}`}
+                />
+              )}
+              <div className="min-w-0">
+                <h3 className="type-board text-2xl leading-tight sm:text-[1.75rem]">{item.title}</h3>
+                <p className="mt-0.5 text-sm font-medium text-ink-2">
+                  {item.href ? (
+                    <a href={item.href} target="_blank" rel="noreferrer" className="underline decoration-rule hover:text-blue hover:decoration-blue">
+                      {item.place}
+                    </a>
+                  ) : (
+                    item.place
                   )}
-                  <div>
-                    <span className="font-mono text-sm text-accent">{t.year}</span>
-                    <h3 className="mt-1 font-display text-2xl font-semibold">{t.title}</h3>
-                    <p className="font-mono text-xs uppercase tracking-widest text-muted">
-                      {t.href ? (
-                        <a href={t.href} target="_blank" rel="noreferrer" className="underline decoration-line underline-offset-4 transition hover:text-accent">
-                          {t.place} ↗
-                        </a>
-                      ) : (
-                        t.place
-                      )}
-                    </p>
-                  </div>
-                </div>
-                <p className={`mt-3 max-w-md text-muted ${right ? "" : "md:ms-auto"}`}>{t.text}</p>
-              </motion.div>
-            </li>
-          );
-        })}
+                </p>
+                <p className="mt-2 max-w-2xl leading-relaxed text-ink">{item.text}</p>
+              </div>
+            </div>
+          </Reveal>
+        ))}
       </ol>
     </section>
   );

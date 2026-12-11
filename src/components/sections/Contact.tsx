@@ -1,13 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, MessageCircle, Phone, Send } from "lucide-react";
-import { Magnetic, Reveal, SectionHeading } from "@/components/ui";
+import { Check, Copy } from "lucide-react";
+import { Reveal, SectionTitle } from "@/components/ui";
+import { Arrow, Bolts } from "@/components/world";
 import { useI18n } from "@/i18n/I18nProvider";
 
+function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className} fill="currentColor">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z" />
+    </svg>
+  );
+}
+
 /**
- * The form opens the visitor's email app with the message pre-filled (no back end needed).
- * Later you can swap this for a Server Action that sends mail through Resend.
+ * The site office: WhatsApp first (how clients here reach a business), then email and the form.
+ * The form opens the visitor's email app with the message filled in; there is no back end.
  */
 export default function Contact() {
   const { t: dict, content } = useI18n();
@@ -30,116 +39,99 @@ export default function Contact() {
   };
 
   const field =
-    "w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm outline-none transition placeholder:text-muted/60 focus:border-accent focus:shadow-[0_0_0_3px_rgba(34,211,238,0.15)]";
+    "w-full rounded-none border-0 border-b-2 border-asphalt/40 bg-white/70 px-3 py-3 text-base text-ink outline-none transition placeholder:text-ink-2/70 focus:border-blue focus:bg-white";
 
   return (
-    <section id="contact" className="relative overflow-hidden py-28 sm:py-36">
-      <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
-      <div className="pointer-events-none absolute bottom-0 left-1/2 h-80 w-[700px] -translate-x-1/2 rounded-full bg-accent-2/15 blur-[120px]" />
+    <section id="contact" aria-labelledby="contact-title" className="hoarding relative">
+      <div className="tape-edge h-3.5" aria-hidden />
+      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <SectionTitle id="contact-title" className="!text-asphalt">
+            {t.title}
+          </SectionTitle>
+          <Reveal delay={0.1}>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-asphalt">{t.intro}</p>
+          </Reveal>
 
-      <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading index="05" label={t.label} title={t.title} />
+          <Reveal delay={0.2} className="mt-8">
+            <a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer" className="plaque plaque-whatsapp text-base">
+              <WhatsAppIcon />
+              {t.whatsapp}
+            </a>
+          </Reveal>
 
-        <div className="grid gap-12 md:grid-cols-2">
-          <Reveal className="space-y-8">
-            <p className="text-lg leading-relaxed text-muted">
-              {t.intro}
-            </p>
-
+          <Reveal delay={0.3} className="mt-10 space-y-6">
             <div>
-              <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">{t.email}</p>
+              <p className="mb-1 text-sm font-semibold text-asphalt/80">{t.email}</p>
               <button
+                type="button"
                 onClick={copy}
                 aria-label={t.copyAria(profile.email)}
                 dir="ltr"
-                className="group flex items-center gap-3 break-all text-left font-display text-xl font-semibold transition hover:text-accent sm:text-3xl"
+                className="group flex items-center gap-3 break-all text-left text-xl font-bold text-asphalt underline decoration-asphalt/30 decoration-2 underline-offset-4 transition hover:decoration-asphalt sm:text-2xl"
               >
                 {profile.email}
-                {copied ? (
-                  <Check className="h-5 w-5 shrink-0 text-emerald-400" />
-                ) : (
-                  <Copy className="h-5 w-5 shrink-0 opacity-40 group-hover:opacity-100" />
-                )}
+                {copied ? <Check className="h-5 w-5 shrink-0" aria-hidden /> : <Copy className="h-5 w-5 shrink-0 opacity-60 group-hover:opacity-100" aria-hidden />}
               </button>
-              {copied && <p className="mt-1 font-mono text-xs text-emerald-400">{t.copied}</p>}
+              <p role="status" className="mt-1 h-5 text-sm font-semibold text-asphalt">
+                {copied ? t.copied : ""}
+              </p>
             </div>
-
             <div>
-              <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">{t.phone}</p>
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={`tel:+${profile.whatsapp}`}
-                  className="flex items-center gap-3 font-display text-xl font-semibold transition hover:text-accent sm:text-3xl"
-                  dir="ltr"
-                >
-                  <Phone className="h-5 w-5 opacity-60" />
-                  {profile.phone}
-                </a>
-                <a
-                  href={`https://wa.me/${profile.whatsapp}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm text-emerald-300 transition hover:bg-emerald-400 hover:text-black"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  {t.whatsapp}
-                </a>
-              </div>
+              <p className="mb-1 text-sm font-semibold text-asphalt/80">{t.phone}</p>
+              <a href={`tel:+${profile.whatsapp}`} dir="ltr" className="font-mono text-xl font-semibold text-asphalt hover:underline">
+                {profile.phone}
+              </a>
             </div>
-
             <div>
-              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted">{t.socials}</p>
-              <ul className="flex flex-wrap gap-3">
+              <p className="mb-2 text-sm font-semibold text-asphalt/80">{t.socials}</p>
+              <ul className="flex flex-wrap gap-2">
                 {profile.socials.map((s) => (
                   <li key={s.label}>
-                    <Magnetic>
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-block rounded-full border border-line px-5 py-2.5 text-sm transition hover:border-accent hover:text-accent"
-                      >
-                        {s.label}
-                      </a>
-                    </Magnetic>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-10 items-center rounded-[3px] bg-asphalt/10 px-4 text-sm font-semibold text-asphalt transition hover:bg-asphalt hover:text-yellow"
+                    >
+                      {s.label}
+                    </a>
                   </li>
                 ))}
               </ul>
             </div>
           </Reveal>
-
-          <Reveal delay={0.15}>
-            <form onSubmit={onSubmit} className="space-y-4 rounded-3xl border border-line bg-bg-elev/70 p-6 backdrop-blur sm:p-8">
-              <div className="flex items-center gap-1.5 pb-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-                <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-                <span className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
-                <span className="ms-3 font-mono text-xs text-muted">new-message.ts</span>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="space-y-1.5">
-                  <span className="font-mono text-xs text-muted">{t.name}</span>
-                  <input name="name" required placeholder={t.namePh} className={field} />
-                </label>
-                <label className="space-y-1.5">
-                  <span className="font-mono text-xs text-muted">{t.emailLabel}</span>
-                  <input name="email" type="email" dir="ltr" required placeholder={t.emailPh} className={field} />
-                </label>
-              </div>
-              <label className="block space-y-1.5">
-                <span className="font-mono text-xs text-muted">{t.message}</span>
-                <textarea name="message" required rows={5} placeholder={t.messagePh} className={`${field} resize-none`} />
-              </label>
-              <button
-                type="submit"
-                className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 py-3.5 font-medium text-black transition hover:shadow-[0_0_40px_-8px_var(--accent)]"
-              >
-                {t.send}
-                <Send className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
-              </button>
-            </form>
-          </Reveal>
         </div>
+
+        <Reveal kind="board" delay={0.15} className="lg:col-span-7">
+          <form onSubmit={onSubmit} aria-labelledby="request-title" className="board board-frame relative space-y-5 p-6 sm:p-9">
+            <Bolts inset={10} />
+            <h3 id="request-title" className="type-board text-3xl">
+              {t.formTitle}
+            </h3>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <label className="block space-y-1.5">
+                <span className="text-sm font-semibold">{t.name}</span>
+                <input name="name" required autoComplete="name" placeholder={t.namePh} className={field} />
+              </label>
+              <label className="block space-y-1.5">
+                <span className="text-sm font-semibold">{t.emailLabel}</span>
+                <input name="email" type="email" dir="ltr" required autoComplete="email" placeholder={t.emailPh} className={`${field} rtl:text-right`} />
+              </label>
+            </div>
+            <label className="block space-y-1.5">
+              <span className="text-sm font-semibold">{t.message}</span>
+              <textarea name="message" required rows={6} placeholder={t.messagePh} className={`${field} resize-y`} />
+            </label>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button type="submit" className="plaque text-base">
+                {t.send}
+                <Arrow />
+              </button>
+              <p className="text-sm text-ink-2">{t.sendNote}</p>
+            </div>
+          </form>
+        </Reveal>
       </div>
     </section>
   );

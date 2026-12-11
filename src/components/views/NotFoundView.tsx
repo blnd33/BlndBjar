@@ -2,17 +2,23 @@ import Link from "next/link";
 import { localePath, type Lang } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionary";
 
+/** A missing page is a closed road: barrier tape across the hoarding, and the way back home. */
 export default function NotFoundView({ lang }: { lang: Lang }) {
   const t = dictionaries[lang].notFound;
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center">
-      <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" />
-      <p className="relative font-mono text-sm text-accent">{t.label}</p>
-      <h1 className="text-gradient relative mt-4 font-display text-8xl font-bold sm:text-9xl">404</h1>
-      <p className="relative mt-4 text-muted">{t.text}</p>
-      <Link href={localePath(lang, "/")} className="relative mt-8 rounded-xl bg-fg px-6 py-3 text-sm font-medium text-black transition hover:bg-accent">
-        {t.back}
-      </Link>
+    <section className="hoarding relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 pt-16 text-center">
+      <div aria-hidden className="tape-edge absolute inset-x-[-10%] top-[30%] h-10 -rotate-6" />
+      <div aria-hidden className="tape-edge absolute inset-x-[-10%] top-[34%] h-10 rotate-3" />
+      <div className="board board-frame relative px-8 py-10 sm:px-14">
+        <p dir="ltr" className="font-mono text-sm font-semibold text-ink-2">
+          404
+        </p>
+        <h1 className="type-wide mt-2 text-6xl text-asphalt sm:text-8xl">{t.title}</h1>
+        <p className="mt-4 text-lg text-ink-2">{t.text}</p>
+        <Link href={localePath(lang, "/")} className="plaque mt-8">
+          {t.back}
+        </Link>
+      </div>
     </section>
   );
 }

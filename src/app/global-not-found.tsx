@@ -12,20 +12,25 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <html lang="en" className={`${latinFonts} antialiased`}>
-      <body className="noise min-h-screen">
-        <main className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center">
-          <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" />
-          <p className="relative font-mono text-sm text-accent">{"// error 404"}</p>
-          <h1 className="text-gradient relative mt-4 font-display text-8xl font-bold sm:text-9xl">404</h1>
-          <p className="relative mt-4 text-muted">This page doesn&apos;t exist, or it moved.</p>
-          <p className="relative mt-1 text-muted" dir="rtl" lang="ar">هذه الصفحة غير موجودة، أو تم نقلها.</p>
-          <div className="relative mt-8 flex gap-3">
-            <Link href="/" className="rounded-xl bg-fg px-6 py-3 text-sm font-medium text-black transition hover:bg-accent">
-              Back home
-            </Link>
-            <Link href="/ar" lang="ar" className="rounded-xl border border-line px-6 py-3 text-sm font-medium transition hover:border-accent hover:text-accent">
-              الرئيسية
-            </Link>
+      <body className="min-h-screen">
+        <main className="hoarding relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
+          <div aria-hidden className="tape-edge absolute inset-x-[-10%] top-[30%] h-10 -rotate-6" />
+          <div aria-hidden className="tape-edge absolute inset-x-[-10%] top-[34%] h-10 rotate-3" />
+          <div className="board board-frame relative px-8 py-10 sm:px-14">
+            <p className="font-mono text-sm font-semibold text-ink-2">404</p>
+            <h1 className="type-wide mt-2 text-6xl text-asphalt sm:text-8xl">Road closed.</h1>
+            <p className="mt-4 text-lg text-ink-2">This page doesn&apos;t exist, or it moved.</p>
+            <p className="mt-1 text-lg text-ink-2" dir="rtl" lang="ar">
+              الطريق مغلق. هذه الصفحة غير موجودة، أو تم نقلها.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link href="/" className="plaque">
+                Back home
+              </Link>
+              <Link href="/ar" lang="ar" className="plaque plaque-light">
+                الرئيسية
+              </Link>
+            </div>
           </div>
         </main>
       </body>
