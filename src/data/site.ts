@@ -139,6 +139,8 @@ export type Project = {
   /** Two colors used for the animated placeholder cover when there are no images yet. */
   colors: [string, string];
   featured?: boolean;
+  /** A few headline numbers, shown when this is the featured project on the home page. */
+  facts?: { value: string; label: string }[];
   overview: string;
   challenge: string;
   solution: string;
@@ -163,6 +165,11 @@ export const projects: Project[] = [
     logo: "/images/logos/lattafa.png",
     colors: ["#d4a373", "#7c3aed"],
     featured: true,
+    facts: [
+      { value: "240+", label: "perfumes" },
+      { value: "4", label: "connected apps" },
+      { value: "3", label: "languages" },
+    ],
     overview:
       "One system runs the whole perfume business: in-store sales, stock, sales reps on the road, a custom digital menu for customers, and international wholesale buyers.",
     challenge:

@@ -234,7 +234,7 @@ export function createSpaceScene(canvas: HTMLCanvasElement, fxCanvas: HTMLCanvas
     if (slide === 0) {
       if (portrait) {
         wantPos.set(0, 70, 150);
-        wantLook.set(0, -20, 0);
+        wantLook.set(0, -46, 0); // the Sun high up, the slide's content below it
       } else {
         wantPos.set(14 * side, 40, 96);
         wantLook.set(-18 * side, -3, 0);

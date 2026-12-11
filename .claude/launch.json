@@ -3,8 +3,9 @@
   "configurations": [
     {
       "name": "portfolio",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["node_modules/next/dist/bin/next", "dev"],
+      "env": { "TMP": "E:/.tmp", "TEMP": "E:/.tmp" },
       "port": 3000
     }
   ]
