@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { localePath, type Lang } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionary";
+import PageChrome from "@/components/PageChrome";
 
 export default function NotFoundView({ lang }: { lang: Lang }) {
   const t = dictionaries[lang].notFound;
   return (
+    <PageChrome lang={lang}>
     <section className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" />
       <p className="relative font-mono text-sm text-accent">{t.label}</p>
@@ -14,5 +16,6 @@ export default function NotFoundView({ lang }: { lang: Lang }) {
         {t.back}
       </Link>
     </section>
+    </PageChrome>
   );
 }

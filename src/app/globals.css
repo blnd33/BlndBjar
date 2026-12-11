@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 /* ── Theme ─────────────────────────────────────────────
-   Change --accent / --accent-2 to match the Coda Tech brand. */
+   Colours from the Fiery Red Sunset palette. */
 :root {
-  --bg: #05070a;
-  --bg-elev: #0b0f15;
-  --fg: #e6edf3;
-  --muted: #8b98a8;
-  --line: rgba(255, 255, 255, 0.08);
-  --accent: #22d3ee;
-  --accent-2: #8b5cf6;
+  /* Fiery Red Sunset: ink black → amber flame */
+  --bg: #03071e;
+  --bg-elev: #0b0a1f;
+  --fg: #f3ece4;
+  --muted: #b3a69e;
+  --line: rgba(243, 236, 228, 0.1);
+  --accent: #ffba08;
+  --accent-2: #e85d04;
 }
 
 @theme inline {
@@ -138,7 +139,7 @@ html.has-custom-cursor * {
 }
 
 /* ── Arabic ─────────────────────────────────────────────
-   Latin words keep Geist / Space Grotesk; Arabic letters fall back to
+   Latin words keep Geist / Unbounded; Arabic letters fall back to
    IBM Plex Sans Arabic (text) and Cairo (headings). */
 html[lang="ar"] body {
   font-family: var(--font-geist-sans), var(--font-arabic), system-ui, sans-serif;

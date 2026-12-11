@@ -12,6 +12,7 @@ import TechStack from "@/components/TechStack";
 import Gallery from "@/components/Gallery";
 import BrandLogo from "@/components/BrandLogo";
 import { Reveal, SplitText } from "@/components/ui";
+import PageChrome from "@/components/PageChrome";
 
 export function projectParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -51,9 +52,11 @@ function ProjectSkeleton() {
 /** A project's page, in either language. `slug` is a promise so the page can stream. */
 export default function ProjectView({ lang, slug }: { lang: Lang; slug: Promise<string> }) {
   return (
-    <Suspense fallback={<ProjectSkeleton />}>
-      <ProjectDetails lang={lang} slug={slug} />
-    </Suspense>
+    <PageChrome lang={lang}>
+      <Suspense fallback={<ProjectSkeleton />}>
+        <ProjectDetails lang={lang} slug={slug} />
+      </Suspense>
+    </PageChrome>
   );
 }
 

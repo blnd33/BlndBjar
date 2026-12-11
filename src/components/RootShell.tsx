@@ -4,11 +4,7 @@ import { dirOf, type Lang } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionary";
 import { getContent } from "@/i18n/content";
 import { I18nProvider } from "@/i18n/I18nProvider";
-import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
-import Preloader from "@/components/Preloader";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 export function buildMetadata(lang: Lang): Metadata {
   const { profile } = getContent(lang);
@@ -31,21 +27,19 @@ export function buildMetadata(lang: Lang): Metadata {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#05070a" };
+export const viewport: Viewport = { themeColor: "#03071e" };
 
-/** The <html> and everything around a page, shared by the English and Arabic root layouts. */
+/**
+ * The <html> and providers, shared by the English and Arabic root layouts.
+ * The home page is a full-screen slide deck; other pages add the navbar and footer with <PageChrome>.
+ */
 export default function RootShell({ lang, fonts, children }: { lang: Lang; fonts: string; children: ReactNode }) {
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${fonts} antialiased`}>
       <body className="noise min-h-screen">
         <I18nProvider lang={lang}>
-          <SmoothScroll>
-            <Preloader />
-            <Cursor />
-            <Navbar />
-            <main>{children}</main>
-            <Footer lang={lang} />
-          </SmoothScroll>
+          <Cursor />
+          {children}
         </I18nProvider>
       </body>
     </html>
