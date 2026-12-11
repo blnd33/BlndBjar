@@ -145,9 +145,13 @@ export function createSpaceScene(canvas: HTMLCanvasElement, fxCanvas: HTMLCanvas
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity }));
     sprite.scale.setScalar(scale);
     scene.add(sprite);
-    return { sprite, scale };
+    return { sprite, scale, opacity };
   });
-  scene.add(new THREE.PointLight(0xfff0dd, 3.4, 0, 0));
+  // full glow and light on the overview; softer up close, so planets near the Sun aren't washed out
+  const SUN = { home: { glow: 1, light: 3.4 }, planet: { glow: 0.22, light: 2.5 } };
+  const sunLight = new THREE.PointLight(0xfff0dd, SUN.home.light, 0, 0);
+  scene.add(sunLight);
+  let glow = 1;
   scene.add(new THREE.AmbientLight(0x1a0e0a, 0.08));
 
   /** A thin atmosphere that glows only on the side facing the Sun (at the origin). */
@@ -339,7 +343,13 @@ export function createSpaceScene(canvas: HTMLCanvasElement, fxCanvas: HTMLCanvas
     if (!reducedMotion) starMat.uniforms.time.value = t;
     sunMat.uniforms.time.value = t;
     sun.rotation.y += dt * 0.02;
-    corona.forEach(({ sprite, scale }, i) => sprite.scale.setScalar(scale * (1 + (reducedMotion ? 0 : 0.03 * Math.sin(t * (0.7 + i * 0.4))))));
+    const mood = slide === 0 ? SUN.home : SUN.planet, fade = reducedMotion ? 1 : 1 - Math.pow(0.2, dt);
+    glow += (mood.glow - glow) * fade;
+    sunLight.intensity += (mood.light - sunLight.intensity) * fade;
+    corona.forEach(({ sprite, scale, opacity }, i) => {
+      sprite.scale.setScalar(scale * (1 + (reducedMotion ? 0 : 0.03 * Math.sin(t * (0.7 + i * 0.4)))));
+      sprite.material.opacity = opacity * glow;
+    });
     for (const p of planets) {
       p.angle += dt * 0.035 * p.speed;
       p.holder.position.set(Math.cos(p.angle) * p.d, 0, Math.sin(p.angle) * p.d);
