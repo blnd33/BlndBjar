@@ -5,6 +5,8 @@ import type { SpaceScene, SlideLayout } from "@/space/scene";
 
 type Props = {
   slide: number;
+  /** The loader has lifted: start the camera sweep. */
+  revealed: boolean;
   layout: SlideLayout;
   dir: "ltr" | "rtl";
   onProgress(p: number): void;
@@ -23,17 +25,17 @@ function hasWebGL() {
 }
 
 /** The solar system behind the slides. three.js loads on demand, after the slides are on screen. */
-export default function SpaceCanvas({ slide, layout, dir, ...handlers }: Props) {
+export default function SpaceCanvas({ slide, layout, dir, revealed, ...handlers }: Props) {
   const gl = useRef<HTMLCanvasElement>(null);
   const fx = useRef<HTMLCanvasElement>(null);
   const scene = useRef<SpaceScene | null>(null);
   const on = useRef(handlers);
   const [fallback, setFallback] = useState(false);
 
-  const view = useRef({ slide, layout });
+  const view = useRef({ slide, layout, revealed });
   useEffect(() => {
     on.current = handlers;
-    view.current = { slide, layout };
+    view.current = { slide, layout, revealed };
   });
 
   useEffect(() => {
@@ -56,6 +58,7 @@ export default function SpaceCanvas({ slide, layout, dir, ...handlers }: Props) 
         onPlanetClick: (s) => on.current.onPlanetClick(s),
       });
       scene.current.setSlide(view.current.slide, view.current.layout);
+      if (view.current.revealed) scene.current.reveal();
     }, () => on.current.onReady());
     return () => {
       cancelled = true;
@@ -66,6 +69,7 @@ export default function SpaceCanvas({ slide, layout, dir, ...handlers }: Props) 
 
   useEffect(() => {
     scene.current?.setSlide(slide, layout);
+    if (revealed) scene.current?.reveal();
   });
 
   if (fallback) return <div className="space-fallback" aria-hidden />;

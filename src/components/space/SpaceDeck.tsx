@@ -44,7 +44,8 @@ export default function SpaceDeck() {
   const pathname = usePathname();
   const [cur, setCur] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [ready, setReady] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [intro, setIntro] = useState(true);
   const [menu, setMenu] = useState(false);
   const [project, setProject] = useState<string | null>(null);
   const tip = useRef<HTMLDivElement>(null);
@@ -162,7 +163,8 @@ export default function SpaceDeck() {
         layout={DECK_SLIDES.has(cur) ? "deck" : "side"}
         dir={lang === "ar" ? "rtl" : "ltr"}
         onProgress={setProgress}
-        onReady={() => setReady(true)}
+        onReady={() => setLoaded(true)}
+        revealed={!intro}
         onHover={onHover}
         onPlanetClick={go}
       />
@@ -225,7 +227,7 @@ export default function SpaceDeck() {
       </footer>
 
       <CaseModal slug={project} onClose={closeProject} />
-      <SpaceLoader progress={progress} done={ready} />
+      <SpaceLoader progress={progress} loaded={loaded} onFinish={() => setIntro(false)} />
     </div>
   );
 }

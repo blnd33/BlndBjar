@@ -18,6 +18,8 @@ export type SpaceSceneOptions = {
 
 export type SpaceScene = {
   setSlide(i: number, layout: SlideLayout): void;
+  /** The intro is over: sweep the camera in from deep space. */
+  reveal(): void;
   dispose(): void;
 };
 
@@ -46,7 +48,7 @@ export function createSpaceScene(canvas: HTMLCanvasElement, fxCanvas: HTMLCanvas
 
   /* ---- loading: progress for the loader, ready once everything has arrived or failed ---- */
   const manager = new THREE.LoadingManager();
-  let ready = false;
+  let ready = false, revealed = false;
   const finish = () => {
     if (ready) return;
     ready = true;
@@ -346,8 +348,8 @@ export function createSpaceScene(canvas: HTMLCanvasElement, fxCanvas: HTMLCanvas
       if (p.moon) p.moon.position.set(Math.cos(t * 0.4) * 2.2, 0.2, Math.sin(t * 0.4) * 2.2);
     }
     shot();
-    // until the maps arrive the camera waits far out; then it sweeps in
-    const k = !ready ? 0 : reducedMotion ? 1 : 1 - Math.pow(0.12, dt);
+    // the camera waits far out until the maps arrive and the loader lifts; then it sweeps in
+    const k = !(ready && revealed) ? 0 : reducedMotion ? 1 : 1 - Math.pow(0.12, dt);
     camPos.lerp(wantPos, k);
     camLook.lerp(wantLook, k);
     camOffset.set(parallax.x * 1.2, -parallax.y * 0.8, 0).multiplyScalar(slide === 0 ? 3 : 0.4);
@@ -369,6 +371,9 @@ export function createSpaceScene(canvas: HTMLCanvasElement, fxCanvas: HTMLCanvas
   const giveUp = setTimeout(finish, 12000);
 
   return {
+    reveal() {
+      revealed = true;
+    },
     setSlide(i, l) {
       slide = i;
       layout = l;
